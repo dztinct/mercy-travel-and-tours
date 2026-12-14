@@ -28,3 +28,19 @@ These are destination inspiration, not confirmed packages or availability.
 Complete source, acquisition and processing records: docs/IMAGE_CREDITS.md.
 
 Stage 13 social sharing: images/social/travel-inspiration.webp is a cropped derivative of the credited Positano photograph by Chloé Lefleur under the same Unsplash License. See docs/IMAGE_CREDITS.md for source and transformation details.
+
+Additional downloaded photographs — 2026-12-14
+All ten below: Unsplash License, https://unsplash.com/license
+Paris: Fabio Fistarol, https://unsplash.com/photos/eiffel-tower-in-paris-during-daytime-Zve-pSbRKbs
+Berlin: Athithan Vignakaran, https://unsplash.com/photos/brandenburg-gate-in-berlin-under-a-clear-blue-sky-D_hcwXWXZJ0
+Mediterranean coast (Positano): Christopher Pap de Pestény, https://unsplash.com/photos/a-scenic-view-of-a-city-on-the-side-of-a-mountain-K5wuHnrB6R0
+Flights: Kiya Golara, https://unsplash.com/photos/a-plane-flying-in-the-sky-at-sunset-5RSVlkE-rRU
+Hotels: Meklay YOTKHAMSAY, https://unsplash.com/photos/a-neatly-made-bed-in-a-modern-hotel-room-mNdhu5gl_P4
+Holidays: Timothy Cohen, https://unsplash.com/photos/tropical-beach-with-palm-trees-and-ocean-waves-sVfeyJt-hQc
+Insurance (illustrative luggage): Sun Lingyan, https://unsplash.com/photos/grey-hard-case-luggage-Pll7gOlLTpQ
+Travel planning: Romain B, https://unsplash.com/photos/a-person-holding-a-pen-and-writing-on-a-notebook-DyoixKolq9Y
+Visa assistance (passport cover): Caio Pezzo, https://unsplash.com/photos/a-close-up-of-a-person-holding-a-passport-v-nY8YOazlo
+Holiday-package placeholder (historic architecture): KC Shum, https://unsplash.com/photos/arches-and-columns-line-a-long-empty-hallway-p-oG2mXvCR8
+Resized and re-encoded to WebP; no generated scenes or subjects and no new crops.
+Illustrative assets only: no confirmed excursion destination, operator/airline/hotel/insurer/government affiliation, visa approval, insurance coverage or availability claim.
+These additions supply local files only; existing public image selections remain unchanged.

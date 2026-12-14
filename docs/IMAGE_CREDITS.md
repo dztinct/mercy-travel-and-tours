@@ -1,6 +1,6 @@
 # Image credits and asset acquisition register
 
-Status: Stage 5 installed three reviewed photographs and both required fonts on 2026-12-13. Stage 9 added one reviewed Bremen cityscape on the same date. On 2026-12-14 the owner supplied the founder portrait and site icons; the requested portrait placements and icon links are now enabled as recorded below. Actual local files, sources, dimensions and licenses/permission basis are recorded here. Other listed assets remain pending; their earlier candidate selection does not mean they have been downloaded or cleared for use.
+Status: Stage 5 installed three reviewed photographs and both required fonts on 2026-12-13. Stage 9 added one reviewed Bremen cityscape on the same date. On 2026-12-14 the owner supplied the founder portrait and site icons; their requested placements are enabled. The subsequent image-folder request added ten downloaded stock photographs: Paris, a replacement Berlin photograph, the Mediterranean coast, six services and a historical-architecture placeholder. Pexels downloads returned HTTP 403; the owner explicitly authorized free Unsplash replacements. Actual local files, sources, dimensions and licenses/permission basis are recorded here. Other listed assets remain pending; their earlier candidate selection does not mean they have been downloaded or cleared for use.
 
 ## Selected free candidates
 All listed specific candidates were identified as free under the Unsplash License. https://unsplash.com/license ; terms: https://unsplash.com/terms . Commercial use is generally permitted under that copyright license, but it does not automatically clear rights in recognizable persons, logos, artwork or property. Do not imply endorsement. Credit photographers as a good practice.
@@ -10,17 +10,19 @@ All listed specific candidates were identified as free under the Unsplash Licens
 | public/images/destinations/amalfi-coast.webp | Positano; shared hero and homepage inspiration card | Chloé Lefleur | https://unsplash.com/photos/a-view-of-a-city-on-the-side-of-a-mountain-JIsu62JQUss | Installed 2026-12-13; four local variants |
 | public/images/destinations/swiss-alps.webp | Lauterbrunnen; homepage introduction, inspiration and final CTA | Geon George | https://unsplash.com/photos/a-scenic-village-sits-amidst-towering-mountains-and-waterfalls-Ilt-3n2GPeY | Installed 2026-12-13; two local variants |
 | public/images/destinations/santorini.webp | Santorini; homepage inspiration card | mana5280 | https://unsplash.com/photos/beautiful-santorini-architecture-with-blue-domed-churches-EuOWgPL_vRo | Installed 2026-12-13; two local variants |
-| public/images/destinations/berlin.webp | Brandenburg Gate; inspiration | Eugenia Pan'kiv | https://unsplash.com/photos/brandenburg-gate-in-berlin-on-a-clear-day-AG1beo31e1M | Reviewed privately 2026-12-13; **not installed** because identifiable passers-by, including children, require further rights review; choose another candidate or confirm rights |
-| public/images/destinations/mediterranean-coast.webp | Positano alternative hero / banner | Christopher Pap de Pestény | https://unsplash.com/photos/a-scenic-view-of-a-city-on-the-side-of-a-mountain-K5wuHnrB6R0 | Free candidate; not downloaded |
+| public/images/destinations/berlin.webp | Brandenburg Gate architecture; inspiration | Athithan Vignakaran | https://unsplash.com/photos/brandenburg-gate-in-berlin-under-a-clear-blue-sky-D_hcwXWXZJ0 | Installed 2026-12-14; replaces the uninstalled Eugenia Pan'kiv candidate; see acquisition record below |
+| public/images/destinations/mediterranean-coast.webp | Positano alternative hero / banner | Christopher Pap de Pestény | https://unsplash.com/photos/a-scenic-view-of-a-city-on-the-side-of-a-mountain-K5wuHnrB6R0 | Installed 2026-12-14; see acquisition record below |
 
 The Berlin image is illustrative only; do not suggest Germany is the confirmed excursion destination. Prefer an architectural or museum image without identifiable minors for the package cover. If using a destination photo for an unconfirmed trip, visibly label it illustrative. Do not use the previous guide's unverified Paris/Amalfi links as cleared assets; select verified replacements from the collections below.
 
-## Additional assets to source (not yet cleared)
+## Additional asset discovery links
 Search pages are discovery links, NOT individual licensed asset records. Choose a specific free asset and record its page, photographer and license before using.
+
+The original discovery links below are retained for provenance. The six service files and package placeholder were acquired from the owner-approved Unsplash alternatives in the latest acquisition entry, after Pexels image downloads were denied. No Pexels binary was installed or represented as visually reviewed/cleared.
 
 | Planned path | Subject | Discovery URL |
 |---|---|---|
-| public/images/destinations/paris.webp | Paris landmark daylight | https://unsplash.com/s/photos/paris |
+| public/images/destinations/paris.webp | Paris landmark daylight | https://unsplash.com/s/photos/paris — installed 2026-12-14 from the specific source recorded below |
 | public/images/services/flights.webp | Airplane without prominent logos | https://www.pexels.com/search/airplane/ |
 | public/images/services/hotels.webp | Hotel room or resort | https://www.pexels.com/search/luxury%20hotel/ |
 | public/images/services/holidays.webp | Tropical beach | https://www.pexels.com/search/tropical%20beach/ |
@@ -93,7 +95,7 @@ All three complete source images were opened visually before installation. PHP G
 
 `config/public-assets.php` records image paths/dimensions and `lang/en/images.php` / `lang/de/images.php` provide descriptions of the actual photographs. Reusable picture markup selects the mobile hero, responsive card widths, intrinsic dimensions, eager/high-priority hero loading and lazy card loading. Destination and photo-backed hero/CTA components visibly label imagery as illustrative. Do not use these files to imply the school excursion has a confirmed destination.
 
-Still missing: a suitable cleared Berlin photograph, Paris, optional service photographs, an educational/museum package fallback and the alternate Mediterranean hero. The Bremen cityscape was acquired in Stage 9 as recorded below; the later supplied portrait/icons are recorded above. None of the missing assets is represented by a broken or invented URL, and package cards use a neutral image placeholder where needed. Do not install the privately reviewed Berlin candidate without resolving its intended use/rights.
+The current missing-file inventory is recorded in the latest acquisition entry below. Paris, a suitable replacement Berlin photograph and the Mediterranean coast photograph are now available locally; the earlier stages below describe their historical missing status. The Bremen cityscape was acquired in Stage 9, and the later supplied portrait/icons are recorded above. None of the missing assets is represented by a broken or invented URL, and package cards retain their neutral image placeholder. Do not install the privately reviewed Eugenia Pan'kiv Berlin candidate without resolving its intended use/rights.
 
 Stage 6 reuses these existing local derivatives without acquiring or altering image files. The homepage hero uses the Positano desktop/mobile sources; introduction and final CTA reuse Lauterbrunnen; inspiration shows the three named, credited scenes with visible notices. Missing Paris/Berlin images are omitted. The founder introduction is text-led, with `public-assets.founder_portrait` remaining null. Configure that optional path only after the genuine client's authorized raster portrait is supplied and recorded here; no stock substitute, generated likeness or placeholder portrait has been installed. Generic raster test fixtures remain under isolated temporary test directories and are not business assets.
 
@@ -133,3 +135,73 @@ Both are unmodified normal-style variable Latin WOFF2 files delivered by the off
 ## Stage 13 social sharing derivative — 2026-12-14
 
 `public/images/social/travel-inspiration.webp` is a 1200 × 630, 130466-byte center crop of the existing licensed Positano desktop hero by Chloé Lefleur (source/license/acquisition evidence above). PHP GD resampled the installed 1920 × 1080 derivative using a 1920 × 1008 crop starting at y=36, WebP quality 72. No new photograph, logo, person or licensing claim was introduced. It is used for generic Open Graph/social previews; both language alt strings explicitly describe illustrative scenery, not a confirmed package destination. Published package pages use their validated, localized uploaded cover where available, otherwise this explicitly illustrative fallback. Existing photography/font licenses and notices are retained.
+
+## Requested image-folder acquisition — 2026-12-14
+
+The owner requested the documented image directory structure, preserving existing matching files. The owner then explicitly chose **only linked stock-photo downloads**, declining copies/conversions of existing assets for alternate hero, founder or icon filenames. After all seven Pexels downloads returned HTTP 403, the owner explicitly authorized **free Unsplash alternatives** for those items. No restriction was bypassed and no Pexels image was installed.
+
+All ten installed source pages below were opened and identified as free under the [Unsplash License](https://unsplash.com/license), checked on 2026-12-14. This copyright license permits commercial website use and derivatives; it does not establish endorsement or third-party releases. No paid/Unsplash+ item was used. The downloaded JPEG files were visually inspected before installation. Temporary sources, acquisition results and integrity checks remain outside the project under `/tmp/mercy-image-acquisition`.
+
+| Installed local file | Subject | Photographer | Verified primary source |
+|---|---|---|---|
+| `public/images/destinations/paris.webp` | Daytime Eiffel Tower framed by trees | Fabio Fistarol | https://unsplash.com/photos/eiffel-tower-in-paris-during-daytime-Zve-pSbRKbs |
+| `public/images/destinations/berlin.webp` | Brandenburg Gate columns and quadriga against blue sky | Athithan Vignakaran | https://unsplash.com/photos/brandenburg-gate-in-berlin-under-a-clear-blue-sky-D_hcwXWXZJ0 |
+| `public/images/destinations/mediterranean-coast.webp` | Positano hillside and coast | Christopher Pap de Pestény | https://unsplash.com/photos/a-scenic-view-of-a-city-on-the-side-of-a-mountain-K5wuHnrB6R0 |
+| `public/images/services/flights.webp` | Unbranded aircraft silhouette in an evening sky | Kiya Golara | https://unsplash.com/photos/a-plane-flying-in-the-sky-at-sunset-5RSVlkE-rRU |
+| `public/images/services/hotels.webp` | Empty room with white bedding and wooden furniture | Meklay YOTKHAMSAY | https://unsplash.com/photos/a-neatly-made-bed-in-a-modern-hotel-room-mNdhu5gl_P4 |
+| `public/images/services/holidays.webp` | Palm-fringed tropical coast and waves in Costa Rica | Timothy Cohen | https://unsplash.com/photos/tropical-beach-with-palm-trees-and-ocean-waves-sVfeyJt-hQc |
+| `public/images/services/insurance.webp` | A suitcase in a sunlit room, illustrative travel preparation | Sun Lingyan | https://unsplash.com/photos/grey-hard-case-luggage-Pll7gOlLTpQ |
+| `public/images/services/travel-planning.webp` | Hand, blank notebook, stationery and world map | Romain B | https://unsplash.com/photos/a-person-holding-a-pen-and-writing-on-a-notebook-DyoixKolq9Y |
+| `public/images/services/visa-assistance.webp` | Brazilian passport cover with out-of-focus travel paper behind it | Caio Pezzo | https://unsplash.com/photos/a-close-up-of-a-person-holding-a-passport-v-nY8YOazlo |
+| `public/images/placeholders/holiday-package.webp` | Empty historic arcade with columns and arches | KC Shum | https://unsplash.com/photos/arches-and-columns-line-a-long-empty-hallway-p-oG2mXvCR8 |
+
+### Actual downloaded media
+
+These image URLs were exposed by the corresponding primary pages, not invented from filenames. Exact request parameters for the three destination sources were `?fit=max&w=1600&q=85&fm=jpg`; parameters for the seven service/placeholder sources were `?fit=max&w=1200&q=80&fm=jpg`. Complete HTTP-200 JPEG responses were validated before conversion.
+
+| File stem | Actual source media URL |
+|---|---|
+| paris | https://images.unsplash.com/photo-1610981109245-c3f748c98ad2 |
+| berlin | https://images.unsplash.com/photo-1770609529264-8776bf80e51a |
+| mediterranean-coast | https://images.unsplash.com/photo-1723222959122-6c8f772adb9e |
+| flights | https://images.unsplash.com/photo-1735165440691-06aa363e1a41 |
+| hotels | https://images.unsplash.com/photo-1772476361154-e894ba10d757 |
+| holidays | https://images.unsplash.com/photo-1774166488273-bc77b3906e1a |
+| insurance | https://images.unsplash.com/photo-1568571959361-3bffbad07499 |
+| travel-planning | https://images.unsplash.com/photo-1727721361159-93adc6ddd89d |
+| visa-assistance | https://images.unsplash.com/photo-1576243165717-ce0a37f0ac8b |
+| holiday-package | https://images.unsplash.com/photo-1774661779928-270b4e08f3cf |
+
+PHP GD resampled only these newly downloaded photographs, preserving aspect ratios without new crops, and encoded WebP at quality 72. Destination files are 1200px wide; services/placeholder are at most 1200px on the longest edge. Re-encoding strips original JPEG metadata; the resulting WebP files are decoded and dimension-checked. No generated scenery, person, portrait or logo was added. These ten files total **970326 bytes**.
+
+| Actual local file | Dimensions | Bytes |
+|---|---|---|
+| `public/images/destinations/paris.webp` | 1200 × 802 | 207522 |
+| `public/images/destinations/berlin.webp` | 1200 × 930 | 67480 |
+| `public/images/destinations/mediterranean-coast.webp` | 1200 × 900 | 231420 |
+| `public/images/services/flights.webp` | 1200 × 711 | 6646 |
+| `public/images/services/hotels.webp` | 1200 × 800 | 18542 |
+| `public/images/services/holidays.webp` | 801 × 1200 | 110994 |
+| `public/images/services/insurance.webp` | 800 × 1200 | 54632 |
+| `public/images/services/travel-planning.webp` | 1200 × 800 | 103880 |
+| `public/images/services/visa-assistance.webp` | 1200 × 800 | 68620 |
+| `public/images/placeholders/holiday-package.webp` | 1200 × 900 | 100590 |
+
+Review notes: the installed Berlin photograph shows architecture without identifiable passers-by, replacing the uninstalled Eugenia Pan'kiv candidate. A separately downloaded Dean Zhang flight photo (`yWOQxEQSWmU`) showed a prominent airline logo and was **not installed**; Kiya Golara's unbranded aircraft silhouette was selected instead. The visa photograph shows the passport cover rather than identity-page details; the paper behind it is out of focus with no readable personal details in the downloaded image. No identifiable visitor appears in the architectural placeholder. The luggage photograph makes no insurance-coverage claim; the passport/government emblem makes no authorization or visa-approval claim. No affiliation, office, specific package arrangement or guaranteed availability is implied.
+
+The seven initial Pexels candidates were: Najman Husaini (`11144819`, flights), Eliezer Muller (`36162678`, hotel), Jonathan Borba (`36367641`, beach), Timur Weber (`9186152`, luggage), Lara Jameson (`8828439`, planning), Arturo A (`14547467`, passport/luggage), and Berke Can (`8367978`, museum). Their public photo pages identified them as free under the Pexels License, but all actual image requests returned **403 Forbidden**. The returned error responses were not saved into public image paths and these images were not visually reviewed or represented as acquired. Replacement sources above were expressly approved by the owner.
+
+### Preserved and still-missing requested paths
+
+All **22 pre-existing files** under `public/images` were preserved byte for byte using before/after SHA-256 comparisons, including the matching `brand/logo.svg`, `destinations/amalfi-coast.webp`, `destinations/swiss-alps.webp`, `destinations/santorini.webp` and `about/bremen.webp`. Existing additional responsive variants, JPEG founder portrait and icon set were retained. No existing photograph, client file or brand artwork was overwritten or renamed.
+
+**15 of the 21 requested exact paths now exist.** Six remain intentionally missing because the owner declined copies/conversions and no separate approved downloadable source was provided:
+
+- `public/images/brand/logo-white.svg`: requires the approved client variant; no new logo artwork was generated.
+- `public/images/brand/favicon.png`: existing sized PNG/ICO icons continue working under their supplied names.
+- `public/images/hero/home-hero.webp`
+- `public/images/hero/services-hero.webp`
+- `public/images/hero/about-hero.webp`: the three alternate hero names were not created as aliases of existing approved scenery; the current desktop/mobile hero files remain intact.
+- `public/images/about/founder.webp`: the approved original `founder.jpeg` remains enabled on both existing founder sections.
+
+This was an asset acquisition request only. New files were stored in the requested folders and credited in public third-party notices; no page, catalogue/configuration, translation, route, database record or CMS implementation was changed to display them automatically. Any future placement must keep appropriate localized alternative text, dimensions/loading behavior and illustrative/non-affiliation notices.

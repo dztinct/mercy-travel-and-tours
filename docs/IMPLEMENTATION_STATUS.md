@@ -1471,3 +1471,55 @@ Completed the owner's two requested adjustments after Stage 15. No new stage or 
 The local PHP server needed sandbox networking permission, then served the HTTP checks successfully; it was stopped after verification. No external contact service, real enquiry, remote host or valuable database was modified. Raw test logs and before hashes are under `/tmp/mercy-brand-assets`.
 
 Manual verification: open `/`, `/de`, `/about` and `/de/about` at mobile and desktop widths and check the supplied portrait crop. Check the browser tab icon; if an old icon remains, clear the browser's cached site icon or try a fresh browser profile. Open `/images/brand/site.webmanifest` and confirm both listed PNG paths load. Real-browser visual acceptance and the previously recorded legal/hosting/launch blockers remain unresolved. The supplied portrait and site icons are now available; no other pending asset is marked acquired.
+
+## Requested follow-up — Download documented stock photographs — 2026-12-14
+
+**Completed for the authorized download-only scope.** Stages 0–15 remain complete for their previously recorded scope; no new stage, page redesign or live deployment was initiated. Reviewed AGENTS.md, the authoritative documentation, asset register, existing image directory and completed public-asset implementation before changes. The immediately preceding follow-up's full suite had passed 284 tests / 10879 assertions.
+
+The owner requested the documented `public/images` structure while preserving matching files, then explicitly chose **only stock-photo downloads**, declining copies/conversions of existing assets for alternate filenames. After the Pexels downloads failed with 403, the owner expressly authorized **free Unsplash alternatives**. No purchase, source-access bypass, new logo, invented founder image or unrelated functionality was introduced.
+
+### Files created
+
+Ten downloaded, inspected and optimized WebP photographs, totaling **970326 bytes**:
+
+- `public/images/destinations/paris.webp`
+- `public/images/destinations/berlin.webp`
+- `public/images/destinations/mediterranean-coast.webp`
+- `public/images/services/flights.webp`
+- `public/images/services/hotels.webp`
+- `public/images/services/holidays.webp`
+- `public/images/services/insurance.webp`
+- `public/images/services/travel-planning.webp`
+- `public/images/services/visa-assistance.webp`
+- `public/images/placeholders/holiday-package.webp`
+
+The Mediterranean candidate came from the original exact source link; Paris and a suitable replacement Berlin photograph follow the register's discovery/replacement guidance. The six services and historic-architecture placeholder use the subsequently authorized Unsplash alternatives. Every selected primary page identified the photo as free under the Unsplash License; sources, photographers, actual media URLs, request parameters, acquisition date, dimensions, byte sizes and processing/review notes are recorded in IMAGE_CREDITS.md. All downloaded source JPEGs were visually inspected before being resampled/re-encoded as WebP, preserving aspect ratios without new crops. Re-encoding removes original JPEG metadata. A privately reviewed flight photo with a prominent airline logo was rejected in favor of an unbranded aircraft silhouette; the original Berlin candidate with recognizable passers-by was not installed. These assets do not establish a confirmed excursion destination, office, affiliation, visa approval, availability or insurance coverage.
+
+### Files modified and preservation
+
+Updated `docs/IMAGE_CREDITS.md`, `public/licenses/THIRD-PARTY-NOTICES.txt`, `docs/PRODUCTION_READINESS.md` and this status document. **All 22 pre-existing files under `public/images` remain byte-for-byte unchanged**, verified with before/after SHA-256 hashes. In particular the existing matching logo, Amalfi Coast, Swiss Alps, Santorini and Bremen assets were retained, along with all extra responsive variants, founder JPEG and supplied icon files. Exactly ten public image files were added; none were deleted, renamed or overwritten.
+
+No application PHP/Blade/JS/CSS, configuration, translations, routes, tests, database data or CMS resources were changed by this task. New photographs are available locally in the requested folders; existing public image selections are preserved. Future integration needs appropriate localized alt text, loading/dimensions and illustrative/non-affiliation notices. Routine ignored build/test artifacts were regenerated.
+
+### Actual checks
+
+| Check | Actual result |
+|---|---|
+| New image acquisition | Passed for all ten installed sources: complete HTTP-200 JPEG downloads from the corresponding verified Unsplash image URLs; all inspected visually |
+| Pexels acquisition attempts | **Failed: HTTP 403 for all seven candidates**; no Pexels file installed. Resolved for the requested asset slots using expressly authorized Unsplash replacements |
+| New WebP decode/dimensions/size checks | Passed for all ten converted files; destination width 1200px, service/placeholder longest edge <=1200px, dimensions/bytes recorded in credits |
+| Final image integrity/credit validation | Passed: all ten hashes/file sizes/RIFF lengths agree, valid WebP containers, no EXIF/XMP chunks, all paths credited, original 22 file hashes unchanged |
+| Requested tree inventory | **15 of 21 exact requested paths present; six intentionally missing**, listed below |
+| Intermediate full Laravel suite, after three destination additions | Passed: **284 tests / 10882 assertions**, exit 0, 43368ms |
+| Final full `php artisan test`, after all ten image additions | Passed: **284 tests / 10889 assertions**, exit 0, 47113ms; guarded SQLite `:memory:` |
+| Final `vendor/bin/pint --test` | Passed, exit 0 |
+| Final `npm run build` | Passed, exit 0; seven modules, 486ms |
+| Browser/HTTP page redesign review | Not performed or claimed; this request adds asset files without changing rendered pages |
+
+No new automated test was needed for this asset-only change; the existing suite and direct image/container/hash/credit checks were run. Raw download metadata, original source files, hashes, converted-image inventory and test logs are under `/tmp/mercy-image-acquisition`, outside application source. No real database migration, seed, enquiry, dependency installation or remote deployment was performed.
+
+### Remaining requested filenames / manual verification
+
+As explicitly requested, no copies/conversions of existing client/hero assets were created. These six paths remain absent: `images/brand/logo-white.svg`, `images/brand/favicon.png`, `images/hero/home-hero.webp`, `images/hero/services-hero.webp`, `images/hero/about-hero.webp` and `images/about/founder.webp` (all relative to `public`). An approved client white-logo variant is still needed; the existing sized icons, desktop/mobile hero images and enabled `founder.jpeg` remain functional under their original names.
+
+Manual verification: open each of the ten new `/images/.../*.webp` URLs on the local website and inspect the photograph/quality; compare the folder inventory and credits with the requested list. Existing public pages should retain their previous image selections and approved bilingual content. Previous external/legal/hosting/browser acceptance and launch blockers remain unchanged. Stop after this download request; no automatic integration or deployment.

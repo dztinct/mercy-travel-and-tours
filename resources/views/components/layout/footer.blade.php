@@ -44,12 +44,12 @@
                 </address>
             </div>
         </div>
-        <div class="flex flex-col gap-2 border-t border-white/15 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        {{-- <div class="flex flex-col gap-2 border-t border-white/15 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
             <p>© {{ now()->year }} {{ config('mercy-travel.name') }}. {{ __('footer.copyright') }}.</p>
             <nav aria-label="{{ __('footer.legal') }}" class="flex flex-wrap gap-x-6">
                 <a class="footer-link text-xs" href="{{ \App\Support\LocalizedRoute::url('impressum') }}">{{ __('navigation.impressum') }}</a>
                 <a class="footer-link text-xs" href="{{ \App\Support\LocalizedRoute::url('privacy') }}">{{ __('navigation.privacy') }}</a>
             </nav>
-        </div>
+        </div> --}}
     </x-ui.container>
 </footer>
