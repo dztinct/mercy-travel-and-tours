@@ -1,0 +1,30 @@
+Public design assets
+
+Inter — Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter).
+Playfair Display — Copyright 2017 The Playfair Display Project Authors
+(https://github.com/clauseggers/Playfair-Display), Reserved Font Name "Playfair Display".
+Both fonts: SIL Open Font License 1.1. Full licenses accompany files in
+/fonts/inter/OFL.txt and /fonts/playfair-display/OFL.txt.
+
+Blade Heroicons — Copyright Dries Vints, MIT; see blade-heroicons-MIT.txt.
+Heroicons — Copyright Tailwind Labs, Inc., MIT; see heroicons-MIT.txt:
+https://github.com/tailwindlabs/heroicons/blob/master/LICENSE
+
+Blade Font Awesome — Copyright 2020 Owen Voke, MIT; see blade-fontawesome-MIT.txt.
+Font Awesome Free 7.3.1 — Copyright 2026 Fonticons, Inc.
+SVG icons are licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+https://fontawesome.com/license/free
+Original attribution comments are retained within the inline SVGs.
+Brand icons identify their respective services and do not imply endorsement.
+
+Photographs: Unsplash License, https://unsplash.com/license
+Positano: Chloé Lefleur, https://unsplash.com/photos/a-view-of-a-city-on-the-side-of-a-mountain-JIsu62JQUss
+Lauterbrunnen: Geon George, https://unsplash.com/photos/a-scenic-village-sits-amidst-towering-mountains-and-waterfalls-Ilt-3n2GPeY
+Santorini: mana5280, https://unsplash.com/photos/beautiful-santorini-architecture-with-blue-domed-churches-EuOWgPL_vRo
+Bremen: Jahanzeb Ahsan, https://unsplash.com/photos/sunset-over-a-river-with-city-silhouette-ARNqEPofiJM
+The Bremen cityscape illustrates the business's city; it is not an office or affiliation claim.
+Resized/re-encoded WebP variants; hero variants also cropped. No AI alterations.
+These are destination inspiration, not confirmed packages or availability.
+Complete source, acquisition and processing records: docs/IMAGE_CREDITS.md.
+
+Stage 13 social sharing: images/social/travel-inspiration.webp is a cropped derivative of the credited Positano photograph by Chloé Lefleur under the same Unsplash License. See docs/IMAGE_CREDITS.md for source and transformation details.
