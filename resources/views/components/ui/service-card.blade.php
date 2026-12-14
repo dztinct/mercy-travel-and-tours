@@ -32,7 +32,12 @@
         </article>
     @else
     <article {{ $attributes->class(['surface-card flex h-full min-w-0 flex-col']) }}>
-        @if ($image)<div class="aspect-[4/3] overflow-hidden bg-brand-soft"><x-ui.picture :image="$image" /></div>@endif
+        @if ($image)
+            <figure>
+                <div class="aspect-[4/3] overflow-hidden bg-brand-soft"><x-ui.picture :image="$image" /></div>
+                <figcaption class="px-6 pt-4 text-xs leading-6 text-brand-muted sm:px-8">{{ __('common.illustrative_image') }}</figcaption>
+            </figure>
+        @endif
         <div class="flex flex-1 flex-col items-start p-6 sm:p-8">
             <span class="mb-6 inline-flex size-13 items-center justify-center rounded-2xl bg-brand-soft text-brand-navy"><x-dynamic-component :component="$icons[$service]" class="size-6" aria-hidden="true" /></span>
             <h3 class="text-2xl leading-tight">{{ $content['title'] }}</h3>

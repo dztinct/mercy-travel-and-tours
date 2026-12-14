@@ -27,7 +27,7 @@
             <x-ui.section-heading :heading="__('home.services.heading')" :description="__('home.services.description')" />
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach (array_keys(__('services.items')) as $service)
-                    <x-ui.service-card :service="$service" />
+                    <x-ui.service-card :service="$service" :image="config('public-assets.service_images.'.$service)" />
                 @endforeach
             </div>
             <div class="mt-10"><x-ui.button :href="\App\Support\LocalizedRoute::url('services')" variant="outline" :arrow="true">{{ __('home.services.cta') }}</x-ui.button></div>
@@ -54,7 +54,7 @@
         <x-ui.container>
             <x-ui.section-heading :heading="__('home.inspiration.heading')" :description="__('home.inspiration.description')" />
             <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                @foreach (['amalfi', 'swiss-alps', 'santorini'] as $image)
+                @foreach (['amalfi', 'swiss-alps', 'santorini', 'paris', 'berlin'] as $image)
                     <x-ui.destination-card :image="$image" :name="__('home.inspiration.destinations.'.$loop->index)" />
                 @endforeach
             </div>

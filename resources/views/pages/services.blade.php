@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
 @section('content')
-    <x-ui.page-hero :heading="__('services.heading')" :description="__('services.intro')" :eyebrow="__('footer.services')" data-services-section="hero">
+    <x-ui.page-hero :heading="__('services.heading')" :description="__('services.intro')" :eyebrow="__('footer.services')" image="mediterranean-coast" data-services-section="hero">
         <x-ui.button :href="\App\Support\LocalizedRoute::url('enquiry', ['service' => 'general'])" :arrow="true">{{ __('navigation.plan_trip') }}</x-ui.button>
         <x-ui.button href="#travel-services" variant="inverse">{{ __('home.services.cta') }}</x-ui.button>
     </x-ui.page-hero>

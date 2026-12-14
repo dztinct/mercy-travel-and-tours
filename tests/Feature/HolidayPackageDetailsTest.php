@@ -126,13 +126,24 @@ class HolidayPackageDetailsTest extends TestCase
         Storage::disk('public')->assertExists($package->cover_image);
     }
 
-    public function test_missing_or_unsafe_covers_have_a_neutral_accessible_fallback(): void
+    #[DataProvider('locales')]
+    public function test_missing_or_unsafe_covers_have_a_labelled_illustrative_fallback_and_remain_accessible_without_it(string $locale, string $prefix): void
     {
-        foreach (['holiday-packages/covers/missing.jpg', 'https://untrusted.example/image.jpg', 'holiday-packages/covers/bad.svg'] as $path) {
+        foreach ([null, 'holiday-packages/covers/missing.jpg', 'https://untrusted.example/image.jpg', 'holiday-packages/covers/bad.svg'] as $path) {
             $package = HolidayPackage::factory()->published()->create(['cover_image' => $path, 'cover_image_alt' => ['en' => 'Cover', 'de' => 'Titelbild']]);
-            $response = $this->get('/holiday-packages/'.$package->slug)->assertOk()->assertSee('data-package-image-fallback', false)->assertDontSee('untrusted.example');
+            $response = $this->get($prefix.'/holiday-packages/'.$package->slug)->assertOk()
+                ->assertSee('data-package-image-fallback', false)->assertDontSee('untrusted.example')
+                ->assertSee(__('common.package_image_placeholder', [], $locale));
             $xpath = $this->xpath($response->getContent());
-            $this->assertGreaterThan(0, $xpath->query('//*[@role="img" and @aria-label="'.__('common.image_unavailable').'"]')->length);
+            $this->assertSame(1, $xpath->query('//*[@data-package-image-fallback]//img[contains(@src,"/images/placeholders/holiday-package.webp") and @alt="'.__('images.package_placeholder', [], $locale).'" and @width="1200" and @height="900" and @loading="eager" and @fetchpriority="high"]')->length);
+        }
+
+        foreach ([null, ['src' => 'images/placeholders/missing.webp']] as $placeholder) {
+            config(['public-assets.images.package-placeholder' => $placeholder]);
+            $response = $this->get($prefix.'/holiday-packages/'.$package->slug)->assertOk()
+                ->assertSee('data-package-image-fallback', false)->assertDontSee('/images/placeholders/holiday-package.webp', false);
+            $xpath = $this->xpath($response->getContent());
+            $this->assertSame(1, $xpath->query('//main/section[1]//*[@role="img" and @aria-label="'.__('common.image_unavailable', [], $locale).'"]')->length);
         }
     }
 

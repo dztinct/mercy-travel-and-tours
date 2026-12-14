@@ -80,6 +80,8 @@ class AboutPageTest extends TestCase
         $response = $this->get($path)->assertOk();
         $xpath = $this->xpath($response->getContent());
         $this->assertCount(6, $xpath->query('//*[@data-about-section="services"]//article'));
+        $this->assertCount(6, $xpath->query('//*[@data-about-section="services"]//img[@loading="lazy"]'));
+        $this->assertSame(1, $xpath->query('//*[@data-about-section="final-cta"]//img[contains(@src,"/images/destinations/mediterranean-coast.webp") and @loading="lazy"]')->length);
         foreach (__('services.items', [], $locale) as $id => $service) {
             $this->assertStringContainsString($service['title'], $xpath->evaluate('string(//*[@data-about-section="services"])'));
             $this->assertSame(1, $xpath->query('//*[@data-about-section="services"]//a[@href="'.$prefix.'/booking-enquiry?service='.$id.'"]')->length);

@@ -31,6 +31,7 @@ return [
     'not_found_description' => 'The page you requested is unavailable.',
     'close_menu' => 'Close menu',
     'image_unavailable' => 'Travel image coming soon',
+    'package_image_placeholder' => 'Illustrative photograph; an image of this package is not yet available.',
     'destination_inspiration' => 'Destination inspiration',
     'illustrative_image' => 'Illustrative photograph; no confirmed package or availability is implied.',
 ];

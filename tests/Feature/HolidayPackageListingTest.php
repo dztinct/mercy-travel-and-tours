@@ -43,7 +43,9 @@ class HolidayPackageListingTest extends TestCase
         $response = $this->get($prefix.'/holiday-packages')->assertOk()->assertViewIs('pages.packages.index')
             ->assertHeader('Content-Language', $locale)->assertSee($public->getTranslation('title', $locale))
             ->assertSee('href="'.$prefix.'/holiday-packages/'.$public->slug.'"', false)
-            ->assertSee('href="'.$prefix.'/booking-enquiry?service=holiday-packages&amp;package='.$public->slug.'"', false);
+            ->assertSee('href="'.$prefix.'/booking-enquiry?service=holiday-packages&amp;package='.$public->slug.'"', false)
+            ->assertSee('/images/placeholders/holiday-package.webp', false)
+            ->assertSee(__('common.package_image_placeholder', [], $locale));
         foreach ($hidden as $package) {
             $response->assertDontSee('/holiday-packages/'.$package->slug, false);
         }

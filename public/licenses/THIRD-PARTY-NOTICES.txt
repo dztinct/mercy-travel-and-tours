@@ -43,4 +43,4 @@ Visa assistance (passport cover): Caio Pezzo, https://unsplash.com/photos/a-clos
 Holiday-package placeholder (historic architecture): KC Shum, https://unsplash.com/photos/arches-and-columns-line-a-long-empty-hallway-p-oG2mXvCR8
 Resized and re-encoded to WebP; no generated scenes or subjects and no new crops.
 Illustrative assets only: no confirmed excursion destination, operator/airline/hotel/insurer/government affiliation, visa approval, insurance coverage or availability claim.
-These additions supply local files only; existing public image selections remain unchanged.
+These assets are used for service illustrations, destination inspiration, scenic hero/CTA photography and an explicitly labelled package-image fallback. Valid uploaded package covers take precedence. See docs/IMAGE_CREDITS.md for current placements.

@@ -152,7 +152,8 @@ class DesignSystemTest extends TestCase
         $package->cover_image = null;
         $html = Blade::render('<x-ui.package-card :package="$package" />', compact('package'));
         $this->assertStringContainsString(__('common.request_quotation'), $html);
-        $this->assertStringContainsString(__('common.image_unavailable'), $html);
+        $this->assertStringContainsString(__('common.package_image_placeholder'), $html);
+        $this->assertStringContainsString('/images/placeholders/holiday-package.webp', $html);
         $this->assertStringNotContainsString('199', $html);
 
         $hidden = [HolidayPackage::factory()->create(), HolidayPackage::factory()->published()->create(['published_at' => null]), HolidayPackage::factory()->published()->create(['published_at' => now()->addDay()])];

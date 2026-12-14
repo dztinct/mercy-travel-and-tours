@@ -205,3 +205,20 @@ All **22 pre-existing files** under `public/images` were preserved byte for byte
 - `public/images/about/founder.webp`: the approved original `founder.jpeg` remains enabled on both existing founder sections.
 
 This was an asset acquisition request only. New files were stored in the requested folders and credited in public third-party notices; no page, catalogue/configuration, translation, route, database record or CMS implementation was changed to display them automatically. Any future placement must keep appropriate localized alternative text, dimensions/loading behavior and illustrative/non-affiliation notices.
+
+## Requested website integration — 2026-12-14
+
+The owner subsequently requested implementation of the ten newly downloaded photographs. All ten are now registered in `config/public-assets.php`, with actual intrinsic dimensions and matching descriptive English/German alternatives in `lang/en/images.php` and `lang/de/images.php`. Existing `ui.picture`, service-card, page-hero and CTA components serve local assets; no source image was re-encoded, renamed, replaced, downloaded again or duplicated for this integration.
+
+| Photograph | Active placement | Loading / context |
+|---|---|---|
+| `services/flights.webp`, `hotels.webp`, `holidays.webp`, `insurance.webp`, `travel-planning.webp`, `visa-assistance.webp` | Corresponding service cards on Home, Services and About in both locales | Lazy, async decoding; intrinsic dimensions, responsive fixed-ratio crop and visible localized illustrative captions; existing airline/insurance/visa notices retained |
+| `destinations/paris.webp`, `berlin.webp` | Homepage destination inspiration alongside the three existing scenes | Lazy; existing approved translated destination labels and notice that no package/availability is implied |
+| `destinations/mediterranean-coast.webp` | Services page hero and About final consultation CTA | Eager/high priority in the hero, lazy in the CTA; existing contrast overlay and visible localized illustrative notices |
+| `placeholders/holiday-package.webp` | Package cards and details when the valid uploaded cover is missing or unsafe | Lazy for cards/related packages, eager/high priority for the main detail image; descriptive localized alt and explicit caption that the image is illustrative and the package's own image is unavailable |
+
+Valid administrator-uploaded covers take precedence. If the architectural placeholder itself is unavailable, the existing accessible neutral icon/text fallback remains. No gallery image or package destination/itinerary/price/status was populated from these photographs. Private-package query/route protection is unchanged. The historical arcade is not presented as a confirmed excursion site or company office.
+
+All **32 pre-existing files** under `public/images` were verified unchanged by SHA-256 comparison. Existing founder JPEG, Bremen scene/non-office caption, approved biographies, desktop/mobile homepage hero, icon set and brand artwork are retained. The six missing alternate filenames listed above remain absent; existing filenames are referenced directly, following the owner's earlier decision against aliases/conversions. Original license/source/photographer records and public notices continue to apply.
+
+Executed checks and the known owner-retained legal-footer test failures are recorded in IMPLEMENTATION_STATUS.md. Actual browser visual/physical-device crop/contrast acceptance remains pending because the browser runtime could not connect; no screenshot or Lighthouse measurement is claimed.

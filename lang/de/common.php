@@ -31,6 +31,7 @@ return [
     'not_found_description' => 'Die angeforderte Seite ist nicht verfügbar.',
     'close_menu' => 'Menü schließen',
     'image_unavailable' => 'Ein Reisebild folgt in Kürze',
+    'package_image_placeholder' => 'Beispielfoto; für dieses Angebot liegt noch kein eigenes Bild vor.',
     'destination_inspiration' => 'Inspiration für Reiseziele',
     'illustrative_image' => 'Beispielfoto; es stellt kein bestätigtes Reiseangebot und keine Verfügbarkeit dar.',
 ];

@@ -55,6 +55,8 @@ class HomePageTest extends TestCase
         $this->assertSame(1, $xpath->query($hero.'//img[@loading="eager"][@fetchpriority="high"]')->length);
         $this->assertSame(1, $xpath->query($hero.'//source[contains(@srcset,"amalfi-coast-mobile.webp")]')->length);
         $this->assertSame(6, $xpath->query('//*[@data-home-section="services"]//article')->length);
+        $this->assertSame(6, $xpath->query('//*[@data-home-section="services"]//img[@loading="lazy"]')->length);
+        $this->assertSame(6, $xpath->query('//*[@data-home-section="services"]//figcaption')->length);
         foreach (array_keys(__('services.items', [], $locale)) as $id) {
             $this->assertSame(1, $xpath->query('//*[@data-home-section="services"]//a[@href="'.$prefix.'/booking-enquiry?service='.$id.'"]')->length);
         }
@@ -129,12 +131,15 @@ class HomePageTest extends TestCase
         config(['public-assets.founder_portrait' => null]);
         $xpath = $this->xpath($this->get($path)->assertOk()->getContent());
         $inspiration = '//*[@data-home-section="inspiration"]';
-        $this->assertSame(3, $xpath->query($inspiration.'//figure')->length);
-        foreach (array_slice(__('home.inspiration.destinations', [], $locale), 0, 3) as $name) {
+        $this->assertSame(5, $xpath->query($inspiration.'//figure')->length);
+        foreach (__('home.inspiration.destinations', [], $locale) as $name) {
             $this->assertStringContainsString($name, $xpath->evaluate('string('.$inspiration.')'));
         }
         $this->assertStringContainsString(__('home.inspiration.notice', [], $locale), $xpath->evaluate('string('.$inspiration.')'));
         $this->assertSame(0, $xpath->query($inspiration.'//a')->length);
+        foreach (['paris', 'berlin'] as $destination) {
+            $this->assertSame(1, $xpath->query($inspiration.'//img[contains(@src,"/images/destinations/'.$destination.'.webp") and @alt="'.__('images.'.$destination, [], $locale).'"]')->length);
+        }
         foreach ($xpath->query($inspiration.'//img') as $image) {
             $this->assertSame('lazy', $image->getAttribute('loading'));
             $this->assertNotSame('', $image->getAttribute('alt'));

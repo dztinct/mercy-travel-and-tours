@@ -101,17 +101,19 @@ class ServicesPageTest extends TestCase
     public function test_service_photos_are_local_illustrations_with_accessible_descriptions(string $locale, string $path, string $prefix): void
     {
         $xpath = $this->xpath($this->get($path)->assertOk()->getContent());
+        $filenames = array_combine(self::SERVICES, ['flights', 'hotels', 'holidays', 'insurance', 'travel-planning', 'visa-assistance']);
         foreach (self::SERVICES as $id) {
             $images = $xpath->query('//*[@id="'.$id.'"]//img');
-            $hasPhoto = in_array($id, ['holiday-packages', 'travel-planning'], true);
-            $this->assertCount($hasPhoto ? 1 : 0, $images);
+            $this->assertCount(1, $images);
             foreach ($images as $image) {
+                $this->assertSame('/images/services/'.$filenames[$id].'.webp', parse_url($image->getAttribute('src'), PHP_URL_PATH));
                 $this->assertSame('lazy', $image->getAttribute('loading'));
-                $this->assertNotSame('', $image->getAttribute('alt'));
+                $this->assertSame(__('images.'.str_replace('-', '_', $filenames[$id]), [], $locale), $image->getAttribute('alt'));
                 $this->assertFileExists(public_path(ltrim(parse_url($image->getAttribute('src'), PHP_URL_PATH), '/')));
                 $this->assertStringContainsString(__('common.illustrative_image', [], $locale), $xpath->evaluate('string(//*[@id="'.$id.'"])'));
             }
         }
+        $this->assertSame(1, $xpath->query('//*[@data-services-section="hero"]//img[contains(@src,"/images/destinations/mediterranean-coast.webp") and @loading="eager" and @fetchpriority="high"]')->length);
         $this->assertGreaterThan(0, $xpath->query('//nav[@data-language-switcher]//a[@href="'.($prefix === '' ? '/de/services' : '/services').'"]')->length);
     }
 
@@ -156,7 +158,7 @@ class ServicesPageTest extends TestCase
 
     public function test_optional_photos_can_be_omitted_without_broken_images(): void
     {
-        config(['public-assets.service_images.holiday-packages' => null, 'public-assets.service_images.travel-planning' => null]);
+        config(['public-assets.service_images' => array_fill_keys(self::SERVICES, null)]);
         $response = $this->get('/services')->assertOk()->assertDontSee(__('common.image_unavailable'));
         $xpath = $this->xpath($response->getContent());
         $this->assertSame(0, $xpath->query('//*[@id="travel-services"]//img')->length);

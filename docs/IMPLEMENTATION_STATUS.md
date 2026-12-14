@@ -4,7 +4,7 @@ Baseline: documentation prepared 2026-12-12. No repository inspection, implement
 
 ## Final handoff — 2026-12-14
 
-**Stages 0–15 are implemented/reviewed for their requested scope; deployment preparation is complete, but public launch remains blocked and no live deployment has occurred.** The confirmed canonical domain is https://mercytravelsandtours.com. Final local checks pass; actual hosting/secure paths/PHP/DB/TLS/operator/backup/browser acceptance and approved legal/privacy/service/copy content still need completion. The real excursion remains a featured draft. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for the specification audit and full release gates, and [DEPLOYMENT.md](DEPLOYMENT.md) for the conditional fifteen-part Hostinger runbook. No environment toggle approves unfinished legal content.
+**Stages 0–15 are implemented/reviewed for their requested scope; deployment preparation is complete, but public launch remains blocked and no live deployment has occurred.** The confirmed canonical domain is https://mercytravelsandtours.com. Stage 15 local checks passed at handoff; the latest image-integration entry records current results, including eight known footer-link test failures retained at the owner's request. Actual hosting/secure paths/PHP/DB/TLS/operator/backup/browser acceptance and approved legal/privacy/service/copy content still need completion. The excursion was a featured draft at Stage 15; its existing URL is now publicly available locally, as observed without changing package data. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) for the specification audit and full release gates, and [DEPLOYMENT.md](DEPLOYMENT.md) for the conditional fifteen-part Hostinger runbook. No environment toggle approves unfinished legal content.
 
 ## Stages
 | Stage | Work | Status | Acceptance evidence required |
@@ -1523,3 +1523,52 @@ No new automated test was needed for this asset-only change; the existing suite 
 As explicitly requested, no copies/conversions of existing client/hero assets were created. These six paths remain absent: `images/brand/logo-white.svg`, `images/brand/favicon.png`, `images/hero/home-hero.webp`, `images/hero/services-hero.webp`, `images/hero/about-hero.webp` and `images/about/founder.webp` (all relative to `public`). An approved client white-logo variant is still needed; the existing sized icons, desktop/mobile hero images and enabled `founder.jpeg` remain functional under their original names.
 
 Manual verification: open each of the ten new `/images/.../*.webp` URLs on the local website and inspect the photograph/quality; compare the folder inventory and credits with the requested list. Existing public pages should retain their previous image selections and approved bilingual content. Previous external/legal/hosting/browser acceptance and launch blockers remain unchanged. Stop after this download request; no automatic integration or deployment.
+
+## Requested follow-up — Integrate downloaded photographs — 2026-12-14
+
+**Completed the explicitly requested image integration.** Stages 0–15 and earlier follow-ups were reviewed, not repeated. Read AGENTS.md and the project/brand/content/package/image documentation and latest status; reviewed the existing public image catalogue, Blade components, pages, package storage validation and tests. The owner subsequently requested that the pre-existing commented copyright/legal-footer block remain disabled; that file was preserved unchanged and its existing failures are reported below.
+
+### Resulting placements
+
+- Registered all ten actual files/dimensions in `config/public-assets.php` with matching English/German descriptive alt translations.
+- All six new service photographs now appear on corresponding service cards on Home, Services and About. Compact cards gain visible localized illustrative captions; detailed cards retain their existing overlay, icons, headings, benefits, airline/insurance/visa notices and locale-aware enquiry links.
+- Paris and Berlin join the existing three homepage destination photographs using the existing approved translated labels and inspiration-only notice. No destination is presented as an active package or given a fabricated package link.
+- The Mediterranean coast photo appears in the Services hero with eager/high-priority loading and the About consultation CTA with lazy loading. Existing responsive homepage hero sources, real founder JPEG, complete approved biographies, Bremen city/non-office caption and company/contact content remain intact.
+- Package cards/details use the new historic-architecture fallback only when a validated uploaded cover is missing or unsafe. Localized descriptive alt text and a visible caption explicitly distinguish the illustration from the package's own image. Existing valid uploaded covers take precedence. If the stock fallback is itself missing/unconfigured, the previous accessible icon/text fallback remains. Cards/related imagery load lazily; the primary detail image loads eagerly/high priority. No gallery, package media column or package arrangement was fabricated or persisted.
+
+Publication filters, 404 protection, CMS/upload validation, translated content, enquiry safety and original asset rights remain unchanged. All images retain intrinsic dimensions and responsive aspect-ratio crops through the shared components. No new JavaScript, dependency, external request/tracker/font, image conversion, alias file, route or migration was introduced.
+
+### Files changed
+
+Application configuration/translations: `config/public-assets.php`, `lang/en/images.php`, `lang/de/images.php`, `lang/en/common.php`, `lang/de/common.php`.
+
+Shared components/pages: `resources/views/components/ui/service-card.blade.php`, `resources/views/components/ui/package-image.blade.php`, `resources/views/pages/home.blade.php`, `resources/views/pages/services.blade.php`, `resources/views/pages/about.blade.php`.
+
+Existing tests updated: `tests/Feature/HomePageTest.php`, `ServicesPageTest.php`, `AboutPageTest.php`, `HolidayPackageDetailsTest.php`, `HolidayPackageListingTest.php`, `DesignSystemTest.php`. The existing fallback case now runs in both locales and covers both the photo and missing-photo neutral fallback; valid uploaded cover precedence and private-package rejection remain tested. No new test file/framework was introduced.
+
+Records updated: `docs/IMAGE_CREDITS.md`, `public/licenses/THIRD-PARTY-NOTICES.txt`, `docs/PRODUCTION_READINESS.md` and this status. **Twenty existing files changed, no source/image file created or deleted.** Routine ignored production/test artifacts were regenerated. All **32 pre-existing files under public/images are byte-for-byte unchanged**, and the footer plus untouched FAQ/legal test classes match their original SHA-256 hashes. No real database record or uploaded file was written, migrated, seeded, published or deleted by this work.
+
+### Actual checks and limitations
+
+| Check | Actual result |
+|---|---|
+| Pre-change focused baseline | **55 passed / 2 failed**, 57 tests / 987 assertions, 7934ms, exit 1; both failures expect footer legal links from the pre-existing commented block |
+| Final relevant Home/Services/About/package listing/details/accessibility tests | **Passed: 80 tests / 3015 assertions**, exit 0, 10350ms, guarded SQLite `:memory:` |
+| Full `php artisan test` | **277 passed / 8 failed**, 285 tests / 10960 assertions, exit 1, 39626ms, guarded SQLite `:memory:` |
+| Full-suite failure cause | Two DesignSystem, two FAQ and four Legal test cases expect the missing footer legal links. The owner explicitly requested that the existing block stay commented out. These assertions were not removed, weakened, skipped or marked passing; the source block and FAQ/legal test files were not edited. No image-related failure remains |
+| `vendor/bin/pint --test` | Passed, exit 0 |
+| `npm run build` | Passed, exit 0; seven modules, 273ms; CSS 56.97KB (~12.64KB gzip), existing JS 300.05KB (~97.24KB gzip) |
+| Local read-only HTTP smoke checks | **Passed: 24 requests** — six EN/DE Home/Services/About pages, ten new WebP files, four production Vite/font assets, two existing excursion URLs (200), two missing-package URLs (404). Checked localized alt text, dimensions, loading priorities, MIME types and file hashes |
+| Catalogue/translation/publication regression coverage | Passed within the executed tests: actual catalogue dimensions/files, both-language alt keys, translation parity, no skipped headings, accessible image contracts, localized links and preserved draft/future/deleted package guards |
+| Original image/footer integrity | Passed: all 32 image files and the existing footer are unchanged; no missing alternate filename was referenced or generated |
+| Actual browser visual review | **Unavailable**: browser connection failed with `Importing module "node:process" is not allowed in node_repl`. No screenshot, viewport/physical-device visual acceptance, Lighthouse score or field performance claim is made |
+
+Local data observation: the existing `secondary-school-summer-excursion` URL returned **200 in both locales** and has its own currently uploaded cover, so the earlier historical assumption that it remained draft was not used in the final HTTP smoke checks. This integration changed neither its publication state nor its media and does not establish client approval. Draft/future/soft-delete protection was verified using isolated test fixtures; no real package was created or modified to exercise a fallback. The initial HTTP attempt rejected the outdated draft assumption; the corrected read-only checks use the actual current state and pass.
+
+Initial targeted checks also caught two test assumptions tied to the previous smaller photo set and whole-page counts of related-package fallbacks; those selectors/configurations were corrected and the final 80-test run passed. Logs, initial/final test results, source hashes and HTTP summary are under `/tmp/mercy-image-integration`. The temporary loopback server was stopped after checks. No live deployment or external contact message occurred.
+
+### Manual acceptance / unresolved items
+
+Check `/`, `/de`, `/services`, `/de/services`, `/about` and `/de/about` at 320px, tablet and desktop widths: service subject crops, five destination labels, readable hero/CTA overlays, German wrapping, photo captions and keyboard navigation. Confirm the actual founder portrait and Bremen non-office caption remain correct. On an isolated test package, verify a missing cover shows the illustrative arcade, a valid uploaded cover replaces it, and an unavailable stock fallback retains the accessible neutral state. Never publish a real package just for this check.
+
+The **eight footer-link failures remain intentionally unresolved at the owner's direction**. The legal pages are still routable, but footer discovery does not meet the documented public navigation acceptance criteria while the block is disabled. Existing legal/hosting/client/real-browser launch gates remain open. The six optional alternate image filenames previously declined remain absent; this integration uses existing filenames directly. Stop after the requested image integration; no automatic deployment or further stage.
