@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Enums\HolidayPackageCategory;
 use App\Enums\HolidayPackageStatus;
+use App\Filament\Resources\HolidayPackages\HolidayPackageResource;
 use App\Filament\Resources\HolidayPackages\Pages\CreateHolidayPackage;
 use App\Filament\Resources\HolidayPackages\Pages\EditHolidayPackage;
 use App\Filament\Resources\HolidayPackages\Pages\ListHolidayPackages;
@@ -41,7 +42,10 @@ class HolidayPackageCmsTest extends TestCase
 
     public function test_creation_maps_both_languages_and_repeatable_lists(): void
     {
-        Livewire::test(CreateHolidayPackage::class)->fillForm($this->state())->call('create')->assertHasNoFormErrors();
+        Livewire::test(CreateHolidayPackage::class)
+            ->assertDontSee(__('filament-panels::resources/pages/create-record.form.actions.create_another.label'))
+            ->fillForm($this->state())->call('create')->assertHasNoFormErrors()
+            ->assertRedirect(HolidayPackageResource::getUrl('index'));
         $package = HolidayPackage::sole();
         $this->assertSame('school-travel', $package->slug);
         $this->assertSame('Schulreise', $package->getTranslation('title', 'de'));
@@ -63,7 +67,8 @@ class HolidayPackageCmsTest extends TestCase
         Livewire::test(EditHolidayPackage::class, ['record' => $package->id])
             ->assertFormSet(['translations.en.title' => 'Original', 'translations.de.title' => 'Originaltitel'])
             ->fillForm(['translations.en.title' => 'Edited', 'translations.de.activities' => [['text' => 'Zwei']]])
-            ->call('save')->assertHasNoFormErrors();
+            ->call('save')->assertHasNoFormErrors()
+            ->assertRedirect(HolidayPackageResource::getUrl('index'));
         $this->assertSame('original', $package->fresh()->slug);
         $this->assertSame('Originaltitel', $package->fresh()->getTranslation('title', 'de'));
         $this->assertSame(['Zwei'], $package->fresh()->getTranslation('activities', 'de'));
@@ -73,7 +78,7 @@ class HolidayPackageCmsTest extends TestCase
     {
         $state = $this->state(['status' => 'published', 'translations' => ['de' => ['overview' => '']]]);
         Livewire::test(CreateHolidayPackage::class)->fillForm($state)->call('create')
-            ->assertHasFormErrors(['translations.de.overview' => 'required']);
+            ->assertHasFormErrors(['translations.de.overview' => 'required'])->assertNoRedirect();
         $this->assertSame(0, HolidayPackage::count());
     }
 

@@ -183,7 +183,11 @@ This idempotent seeder creates only the bilingual featured **draft** Secondary S
 
 ## 9. Storage configuration
 
-Default public media is private-core `storage/app/public`, exposed only through `PUBLIC_WEB_ROOT/storage`. If supported, run:
+Default public media is private-core `storage/app/public`, exposed only through `PUBLIC_WEB_ROOT/storage`.
+
+The public disk's `FILESYSTEM_PUBLIC_URL` defaults to `/storage`. This keeps uploaded-image previews on the same origin in local and production environments, independently of the canonical `APP_URL`. Leave the same-origin default unless a real alternative media origin and required CORS headers have been configured and tested. This URL option does not change the physical storage root or expose private temporary uploads. Confirm an existing package image loads from the admin site's origin before testing replacement uploads.
+
+If supported, run:
 
 ```bash
 php artisan storage:link

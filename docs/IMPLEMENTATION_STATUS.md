@@ -1572,3 +1572,81 @@ Initial targeted checks also caught two test assumptions tied to the previous sm
 Check `/`, `/de`, `/services`, `/de/services`, `/about` and `/de/about` at 320px, tablet and desktop widths: service subject crops, five destination labels, readable hero/CTA overlays, German wrapping, photo captions and keyboard navigation. Confirm the actual founder portrait and Bremen non-office caption remain correct. On an isolated test package, verify a missing cover shows the illustrative arcade, a valid uploaded cover replaces it, and an unavailable stock fallback retains the accessible neutral state. Never publish a real package just for this check.
 
 The **eight footer-link failures remain intentionally unresolved at the owner's direction**. The legal pages are still routable, but footer discovery does not meet the documented public navigation acceptance criteria while the block is disabled. Existing legal/hosting/client/real-browser launch gates remain open. The six optional alternate image filenames previously declined remain absent; this integration uses existing filenames directly. Stop after the requested image integration; no automatic deployment or further stage.
+
+## Requested follow-up — Admin upload diagnosis and local preview URL fix
+
+The owner reported that JPEG uploads in localhost/Herd remained loading without a visible error and clarified that file size was not the issue. Reviewed the actual Filament upload fields, Livewire temporary-upload configuration/middleware, public disk, storage link/permissions, logs, installed framework implementation, existing upload/security tests and current project status.
+
+### Storage locations and confirmed findings
+
+- Temporary, unvalidated files: `storage/app/private/livewire-tmp` on the private `local` disk.
+- Saved covers: `storage/app/public/holiday-packages/covers`.
+- Saved gallery images: `storage/app/public/holiday-packages/gallery` (created when needed).
+- Only saved public media is exposed through `public/storage` to `/storage/holiday-packages/...`; the database stores relative paths. Actual public/storage symlink resolves correctly and existing directories are writable by the inspected PHP user. A saved **803168-byte JPEG** already exists, so storage is not universally failing.
+- **Confirmed local preview URL mismatch:** APP_ENV is local, but APP_URL is the confirmed production origin and the public disk previously derived its URL from APP_URL. Consequently Filament's native saved-file metadata pointed local browser previews at `https://mercytravelsandtours.com/storage/...`. FilePond requires the same serving origin or a deliberately configured external origin/CORS setup; the exact original browser request was not captured, so this is a corrected configuration defect consistent with the reported loader, not a claim of observing the user's browser network error.
+- No current upload-related local/production error entry was found in the inspected Laravel log. Existing endpoint authorization, signature/CSRF, raster validation and private temporary storage remain intact.
+- Separate finding: the inspected CLI PHP/Herd configuration has upload_max_filesize=2M and post_max_size=2M, below the CMS's 5MB limit. This can reject larger files before Laravel, but the owner explicitly ruled out size for their JPEG symptom. Global/server PHP settings were **not changed**. A synthetic 3MB parser check outside the application accepted the file with temporary 5M/16M process overrides; it did not exercise the owner's browser and is not evidence that their real server limits were changed.
+
+Reference behavior was checked against the official [Filament 5 upload documentation](https://filamentphp.com/docs/5.x/forms/file-upload#configuring-the-storage-disk-and-directory) and [PHP request-size documentation](https://www.php.net/manual/en/ini.core.php#ini.post-max-size), alongside the installed native code. No library upgrade or authorization bypass was needed.
+
+### Fix and files changed
+
+`config/filesystems.php`: the public disk now uses `env('FILESYSTEM_PUBLIC_URL', '/storage')`. The default is origin-relative, so localhost, Herd and production browser requests load their own saved files. The confirmed canonical APP_URL is preserved for SEO/absolute sharing metadata. The physical disks, image paths, existing uploads and private working `.env` were not edited.
+
+`.env.example`: documents `FILESYSTEM_PUBLIC_URL=/storage` without credentials. `README.md` and `docs/DEPLOYMENT.md`: document physical paths, same-origin previews, the optional media URL setting, private-temp boundary and the independent web-PHP request-size requirement. This status records actual findings/results.
+
+`tests/Feature/HolidayPackageUploadsTest.php`: added one regression test carrying the real configured disk URL into the fake disk (otherwise Storage::fake masks this URL issue). Native Filament file metadata must return `/storage/...`; public detail images work on localhost and a Herd-style origin in both languages while Open Graph URLs remain on the canonical production domain. The test first failed on the original absolute URL and passes after the configuration fix. All data/files are isolated fixtures.
+
+Six tracked files changed: filesystem config, environment example, upload test, README, deployment guide and this status. No real image, package record, administrator, migration, dependency, private environment, global PHP setting or footer was changed; no live deployment occurred.
+
+### Actual checks
+
+| Check | Result |
+|---|---|
+| Existing upload/security baseline | Passed: **22 tests / 155 assertions**, exit 0, 7562ms |
+| Corrected regression against old disk URL | Failed as expected: one test / one assertion, 516ms; native preview returned an absolute configured URL instead of same-origin `/storage/...` |
+| Upload/security/package-image/SEO checks after fix | Passed: **48 tests / 941 assertions**, exit 0, 10183ms, guarded SQLite `:memory:` |
+| Full Laravel suite | **278 passed / 8 failed**, 286 tests / 10974 assertions, exit 1, 45522ms; the same owner-retained footer-link failures (two DesignSystem, two FAQ, four Legal) remain; no new upload/SEO failure |
+| `vendor/bin/pint --test` | Passed, exit 0 |
+| `npm run build` | Passed, exit 0; seven modules, 298ms |
+| Existing saved-image HTTP check | Passed: corrected local `/storage/...` URL returned **200, image/jpeg, 803168 bytes**, with response SHA-256 matching the existing file; no real upload or file change |
+| Runtime URL/storage check | Passed: public disk URL `/storage`, canonical APP_URL unchanged, existing public symlink resolves correctly; configuration is uncached |
+| Actual owner browser/FilePond retry | Not performed or claimed; reload the admin page and retry to confirm the visible loader clears |
+
+Temporary loopback diagnostic/application servers were stopped. Test logs, old-URL reproduction and native/public-image diagnostics remain under `/tmp/mercy-upload-diagnosis`. No authenticated real account was used for a test upload and no real CMS record was saved. No public diagnostic endpoint was added to the project.
+
+Manual verification: reload the localhost/Herd admin package edit page, confirm the existing cover loads, choose a valid JPEG/PNG/WebP within the configured limits, supply required bilingual alt text and save the intended edit. Confirm final cover/gallery paths and both public language versions. If the loader persists, capture the specific failed preview/upload request and HTTP status; do not relax authentication, CSRF/signature checks, file validation or private-temp storage. The eight intentional footer test failures and earlier hosting/legal/browser launch gates remain unresolved.
+
+## Requested follow-up — Package creation/editing navigation — 2026-12-15
+
+Completed only the requested Filament workflow changes, preserving earlier work. Reviewed AGENTS.md, current project requirements/status, the existing package pages/tests and installed Filament native page APIs. The pre-change CMS baseline passed **17 tests / 172 assertions**, exit 0, 6286ms, using guarded SQLite `:memory:`.
+
+- `app/Filament/Resources/HolidayPackages/Pages/CreateHolidayPackage.php`: disabled the native **Create & create another** action with `$canCreateAnother = false`; the primary Create action remains. Successful creation redirects to the resource's index URL.
+- `app/Filament/Resources/HolidayPackages/Pages/EditHolidayPackage.php`: successful Save redirects to that same package index, `/admin/holiday-packages`, instead of staying on the edit page.
+- `tests/Feature/HolidayPackageCmsTest.php`: extended existing creation/edit tests to verify the missing secondary button and actual redirects. Invalid publication remains on the form with validation errors.
+- `docs/IMPLEMENTATION_STATUS.md`: this entry. No new files, dependencies, schema changes, public-page edits or real package/media changes. Existing upload fix and other uncommitted work are preserved.
+
+Actual checks: **40 CMS/upload/security tests / 347 assertions passed**, exit 0, 11670ms, guarded SQLite `:memory:`; `vendor/bin/pint --test` passed; `npm run build` passed (seven modules, 297ms); `git diff --check` passed. The full public-site suite was not repeated for this focused admin change; its previously recorded eight owner-retained footer-link failures remain unresolved, and the footer is untouched.
+
+Manual verification: open the package creation page and confirm Create and Cancel remain with no Create & create another action; create a valid intended package and confirm return to the list. Edit a package, save valid changes and confirm the same return. Invalid data should display validation errors without leaving the form. Real administrator/browser actions were not performed by this test run; no valuable database was changed. Logs are under `/tmp/mercy-admin-flow`. Stop after this requested adjustment.
+
+## Requested follow-up — Broken admin brand logo — 2026-12-16
+
+Resolved the owner's report that `/admin/login` and the admin navbar showed the logo's alt text instead of the image. Reviewed AGENTS.md, project requirements/brand/asset/current-status documentation, the native Filament 5.12.5 provider and current asset configuration. Baseline admin authorization tests passed **8 tests / 79 assertions**, 2407ms.
+
+**Cause:** the supplied `public/images/brand/logo.svg` was not SVG/XML. It contains a valid PNG signature and raster data (`image/png`, 1024 × 1536, 415042 bytes); XML parsing fails at the first byte. Its misleading extension caused it to be served/decoded as SVG. This is a file-format mismatch, not a missing-logo file or the earlier public-disk preview URL issue.
+
+**Fix:** renamed the existing file to `public/images/brand/logo.png`. All original bytes and artwork were preserved, verified by SHA-256 against a private temporary copy. The existing `AdminPanelProvider` already supports PNG when no SVG exists, so **no provider or application behavior rewrite was needed**. No new logo was generated, no white/vector variant invented and no PHP/asset origin/environment setting changed. Existing public-page wordmarks and other images remain unchanged.
+
+Files changed: logo asset rename (`logo.svg` → `logo.png`), `tests/Feature/AdminAuthorizationTest.php` (existing branding test now checks the real MIME type and PNG references on guest login and authenticated dashboard), `docs/IMAGE_CREDITS.md`, and this status. Earlier uncommitted work is preserved. No real login, package edit, DB migration/seed, dependency change or deployment occurred.
+
+Actual checks:
+
+- Final native admin authorization/branding tests: **8 tests / 85 assertions passed**, exit 0, 4809ms, guarded SQLite `:memory:`. Both Filament locations reference logo.png and no longer reference logo.svg.
+- Localhost HTTP HEAD to `/images/brand/logo.png`: **200 OK, Content-Type image/png, Content-Length 415042**.
+- PNG signature, dimensions and original-file SHA-256 equality verified; provider file unchanged.
+- `vendor/bin/pint --test`: passed. `npm run build`: passed, seven modules, 589ms. `git diff --check`: passed.
+
+The initial combined HTTP verification tool request timed out during automatic approval review; a permitted read-only HEAD retry succeeded. No browser screenshot/physical visual check is claimed. The full public-site suite was not rerun for this asset-extension correction; the eight previously recorded, owner-retained footer-link failures remain unchanged.
+
+Manual verification: hard-refresh `/admin/login`, then check `/admin` while signed in and confirm the logo displays. Native logo sizing and original transparent padding are preserved. No additional work/stage or live deployment was initiated. Logs and the original-byte backup are under `/tmp/mercy-admin-logo`.

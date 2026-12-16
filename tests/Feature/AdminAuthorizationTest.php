@@ -108,9 +108,13 @@ class AdminAuthorizationTest extends TestCase
 
     public function test_cms_uses_the_brand_name_and_local_fonts_and_avatar(): void
     {
+        $this->assertSame('image/png', mime_content_type(public_path('images/brand/logo.png')));
+        $this->get('/admin/login')->assertOk()->assertSee('/images/brand/logo.png', false)
+            ->assertDontSee('/images/brand/logo.svg', false);
         $this->actingAs(User::factory()->create(['is_admin' => true]));
         $response = $this->get('/admin');
         $response->assertOk()->assertSee('Mercy Travel &amp; Tours', escape: false)
+            ->assertSee('/images/brand/logo.png', false)->assertDontSee('/images/brand/logo.svg', false)
             ->assertDontSee('https://ui-avatars.com', escape: false)
             ->assertDontSee('https://fonts.bunny.net', escape: false);
     }

@@ -15,6 +15,11 @@ class EditHolidayPackage extends EditRecord
 {
     protected static string $resource = HolidayPackageResource::class;
 
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResourceUrl('index');
+    }
+
     protected function mutateFormDataBeforeFill(array $data): array
     {
         return HolidayPackageForm::fromRecord($this->getRecord());

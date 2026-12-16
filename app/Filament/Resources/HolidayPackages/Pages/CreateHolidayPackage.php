@@ -10,6 +10,13 @@ class CreateHolidayPackage extends CreateRecord
 {
     protected static string $resource = HolidayPackageResource::class;
 
+    protected static bool $canCreateAnother = false;
+
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResourceUrl('index');
+    }
+
     protected function mutateFormDataBeforeCreate(array $data): array
     {
         return HolidayPackageForm::toModel($data);

@@ -35,7 +35,9 @@ The original discovery links below are retained for provenance. The six service 
 Pexels license: https://www.pexels.com/legal-pages/license . Avoid paid or Unsplash+ assets and images with unclear rights. Do not scrape or bypass download restrictions. If a source cannot be accessed, report it and leave the asset pending.
 
 ## Client assets
-- public/images/brand/logo.svg: file now present in the owner's working tree; original logo provenance/final brand approval was not established by this favicon task.
+- public/images/brand/logo.png: supplied navy/gold MTT artwork; originally misnamed `logo.svg`, corrected on 2026-12-16 after confirming the file contains PNG data. Creator/copyright ownership was not supplied; no stock license or new artwork is claimed.
+
+Logo format correction, 2026-12-16: the supplied file has a PNG signature, MIME `image/png`, dimensions **1024 × 1536**, and **415042 bytes**. It was renamed from `public/images/brand/logo.svg` to `public/images/brand/logo.png` without re-encoding, cropping, recoloring or changing any image bytes (SHA-256 unchanged). The existing Filament PNG fallback now uses it on the admin login and navbar. This corrects the file extension and HTTP content type; it does not create a vector or white-logo variant. Earlier entries referring to logo.svg describe the historical filename.
 - public/images/brand/logo-white.svg: approved alternate, only if available.
 - Supplied ICO/PNG site icons: present and linked; see the user-supplied asset record below.
 - public/images/about/founder.jpeg: owner-supplied portrait, enabled on the homepage founder section and About page at the owner's express request, in English and German.

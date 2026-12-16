@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Filament\Resources\HolidayPackages\Pages\CreateHolidayPackage;
 use App\Filament\Resources\HolidayPackages\Pages\EditHolidayPackage;
 use App\Filament\Resources\HolidayPackages\Pages\ViewHolidayPackage;
+use App\Filament\Resources\HolidayPackages\Schemas\HolidayPackageForm;
 use App\Models\HolidayPackage;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -58,6 +59,30 @@ class HolidayPackageUploadsTest extends TestCase
         $this->assertSame('local', config('livewire.temporary_file_upload.disk'));
         $this->assertSame(storage_path('app/private'), config('filesystems.disks.local.root'));
         $this->assertSame(0, HolidayPackage::count());
+    }
+
+    public function test_saved_cover_previews_stay_on_the_local_site_when_the_canonical_domain_is_production(): void
+    {
+        config(['app.url' => 'https://mercytravelsandtours.com']);
+        // Storage::fake omits the real disk's URL unless it is carried over explicitly.
+        Storage::fake('public', ['url' => config('filesystems.disks.public.url')]);
+        $path = UploadedFile::fake()->image('preview.jpg', 640, 480)
+            ->storeAs('holiday-packages/covers', 'preview.jpg', 'public');
+        $preview = HolidayPackageForm::imageUpload('cover_image', 'covers')->getUploadedFile($path, null);
+
+        $this->assertSame('/storage/'.$path, $preview['url']);
+        $this->assertSame('image/jpeg', $preview['type']);
+
+        $package = HolidayPackage::factory()->published()->create([
+            'cover_image' => $path, 'cover_image_alt' => ['en' => 'Example cover', 'de' => 'Beispielbild'],
+        ]);
+        foreach (['http://localhost:8000', 'http://mercy-travel-tours.test'] as $origin) {
+            foreach (['', '/de'] as $prefix) {
+                $this->get($origin.$prefix.'/holiday-packages/'.$package->slug)->assertOk()
+                    ->assertSee('src="/storage/'.$path.'"', false)
+                    ->assertSee('property="og:image" content="https://mercytravelsandtours.com/storage/'.$path.'"', false);
+            }
+        }
     }
 
     #[DataProvider('unsafeFiles')]
