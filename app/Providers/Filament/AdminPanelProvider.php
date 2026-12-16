@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use App\Filament\AvatarProviders\LocalAvatarProvider;
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Widgets\HolidayPackageStats;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -28,9 +29,11 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->registration(null)
             ->brandName(config('mercy-travel.name'))
+            ->brandLogoHeight('3.5rem')
+            ->viteTheme('resources/css/filament/admin.css')
             ->defaultAvatarProvider(LocalAvatarProvider::class)
             ->brandLogo(fn () => is_file(public_path('images/brand/logo.svg'))
                 ? asset('images/brand/logo.svg')

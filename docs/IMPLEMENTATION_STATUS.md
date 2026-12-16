@@ -1650,3 +1650,34 @@ Actual checks:
 The initial combined HTTP verification tool request timed out during automatic approval review; a permitted read-only HEAD retry succeeded. No browser screenshot/physical visual check is claimed. The full public-site suite was not rerun for this asset-extension correction; the eight previously recorded, owner-retained footer-link failures remain unchanged.
 
 Manual verification: hard-refresh `/admin/login`, then check `/admin` while signed in and confirm the logo displays. Native logo sizing and original transparent padding are preserved. No additional work/stage or live deployment was initiated. Logs and the original-byte backup are under `/tmp/mercy-admin-logo`.
+
+## Requested follow-up — Larger admin branding and destination login layout — 2026-12-16
+
+Completed the requested admin presentation changes after reviewing AGENTS.md, existing project/brand/content/asset/status documentation, installed Filament 5.12.5 page/layout/theme APIs and the existing authentication implementation. Baseline native admin/security checks passed **19 tests / 162 assertions**, 4803ms, using guarded SQLite `:memory:`. Earlier completed functionality was preserved.
+
+### Result and files
+
+- `app/Providers/Filament/AdminPanelProvider.php`: native branding height increased from the 24px default to **56px**; selected the custom Login subclass and native Vite admin theme. Existing logo resolution, authorization, sole package resource and CMS configuration retained.
+- New `app/Filament/Pages/Auth/Login.php`: extends the installed native Filament Login and changes only its layout. Native fields, errors, throttling, CSRF/session handling, authentication, admin authorization and redirects remain inherited.
+- New `resources/views/filament/layouts/login.blade.php`: uses Filament's base layout and the unchanged native login slot. At desktop widths, a scenic Amalfi Coast panel is left of the form card; below 1024px the photo sits above the card. Reuses approved English/German copy, accurate destination/alt text and the existing illustrative notice. Includes a skip link, labelled photo panel and the native login heading/form; no extra registration or login method.
+- New `resources/css/filament/admin.css`: native Filament theme import plus scoped login styling, navy/gold/white palette, locally licensed Playfair heading font, responsive columns, visible focus, light/dark styling and reduced-motion support. Login logo displays in a **128px square**; native admin logo uses 56px. A centered `object-fit: cover` presentation removes excess transparent padding without altering the source PNG. All artwork remains within the visible square. Public CSS and JavaScript are unchanged; no new JS or dependency.
+- `vite.config.js`: includes the separate admin CSS entry in production builds. Deploy the complete resulting public/build directory, including its admin theme entry and existing fonts.
+- `tests/Feature/AdminAuthorizationTest.php`: uses the actual custom Login class in existing authentication cases and checks both language variants of the photo/form layout, correct logo references, unchanged native authenticate submission and larger dashboard branding.
+- `docs/IMAGE_CREDITS.md` and this status: record the reuse/placements and actual results. No brand/source image was changed, copied, renamed or downloaded in this follow-up; no real admin login, package edit, DB migration/seed or live deployment occurred.
+
+### Executed checks
+
+| Check | Actual result |
+|---|---|
+| Final focused admin/authentication/security/CMS/upload suite | Passed: **48 tests / 449 assertions**, exit 0, 15095ms, guarded SQLite `:memory:` |
+| Full Laravel suite | **278 passed / 8 failed**, 286 tests / 11004 assertions, exit 1, 44196ms; the same pre-existing owner-retained footer-link expectations fail (two DesignSystem, two FAQ, four Legal); no new admin/layout/authentication failure |
+| Formatting | Pint fixed import ordering in the changed test; final `vendor/bin/pint --test` passed |
+| Production build | Passed: eight modules, **1.13s**; separate admin CSS **714.11KB / 73.24KB gzip**, public CSS/JS hashes unchanged, local font artifacts reused |
+| Local login HTTP response | Passed: `/admin/login` returns the split layout, local PNG logo, prioritized responsive photo, native `wire:submit="authenticate"` form, separate admin stylesheet and unique HTML IDs |
+| Running Vite CSS | Passed: new admin CSS returns **200 / text/css** and contains the logo, desktop/mobile layout and reduced-motion rules |
+| `git diff --check` | Passed |
+| Browser visual/viewport review | **Unavailable:** browser setup failed with `Importing module "node:process" is not allowed in node_repl`; no screenshot or physical-device acceptance claimed |
+
+An initial Pint check flagged import ordering; it was corrected and the final check passed. Logs and local HTTP/CSS evidence are under `/tmp/mercy-admin-design`. No tests were weakened to remove the eight existing public-footer failures; the owner-requested commented footer remains unchanged.
+
+Manual verification: hard-refresh `/admin/login` at 320px, tablet and desktop widths in light/dark mode. Confirm a readable logo and photo overlay, photo-left/form-right layout on desktop and stacked content on mobile, keyboard focus/skip-link operation, native validation and sign-in. While signed in, check `/admin` and package pages for the larger logo without navbar overflow. Actual browser crop/spacing/contrast acceptance remains pending. No further stage or deployment was initiated.

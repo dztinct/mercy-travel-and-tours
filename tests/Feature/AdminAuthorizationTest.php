@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\Auth\Login;
 use App\Filament\Resources\HolidayPackages\HolidayPackageResource;
 use App\Filament\Resources\HolidayPackages\Pages\EditHolidayPackage;
 use App\Models\HolidayPackage;
 use App\Models\User;
-use Filament\Auth\Pages\Login;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
@@ -109,12 +109,23 @@ class AdminAuthorizationTest extends TestCase
     public function test_cms_uses_the_brand_name_and_local_fonts_and_avatar(): void
     {
         $this->assertSame('image/png', mime_content_type(public_path('images/brand/logo.png')));
-        $this->get('/admin/login')->assertOk()->assertSee('/images/brand/logo.png', false)
-            ->assertDontSee('/images/brand/logo.svg', false);
+        foreach (['en', 'de'] as $locale) {
+            app()->setLocale($locale);
+            $this->get('/admin/login')->assertOk()->assertSee('/images/brand/logo.png', false)
+                ->assertDontSee('/images/brand/logo.svg', false)
+                ->assertSeeInOrder(['class="mercy-login-visual"', 'class="mercy-login-main"'], false)
+                ->assertSee('/images/hero/amalfi-coast-desktop.webp', false)
+                ->assertSee('/images/hero/amalfi-coast-mobile.webp', false)
+                ->assertSee(__('home.hero.heading', [], $locale))
+                ->assertSee(__('common.illustrative_image', [], $locale))
+                ->assertSee('wire:submit="authenticate"', false);
+        }
+        app()->setLocale('en');
         $this->actingAs(User::factory()->create(['is_admin' => true]));
         $response = $this->get('/admin');
         $response->assertOk()->assertSee('Mercy Travel &amp; Tours', escape: false)
             ->assertSee('/images/brand/logo.png', false)->assertDontSee('/images/brand/logo.svg', false)
+            ->assertSee('height: 3.5rem', false)->assertDontSee('mercy-login-visual', false)
             ->assertDontSee('https://ui-avatars.com', escape: false)
             ->assertDontSee('https://fonts.bunny.net', escape: false);
     }
