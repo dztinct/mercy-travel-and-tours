@@ -76,7 +76,7 @@ return [
         ],
         'social' => [
             'heading' => 'Externe Social-Media-Links',
-            'description' => 'Offizielle Profil-URLs sind noch nicht bestätigt und bleiben ausgeblendet. Es ist keine Social-Media-Einbettung installiert. Aktivierte Links öffnen den externen Anbieter erst bei Betätigung.',
+            'description' => 'Die Profile auf Instagram und TikTok werden direkt verlinkt. Es ist keine Social-Media-Einbettung installiert. Das Aktivieren eines Profillinks öffnet den externen Anbieter und kann Anfrage- und Gerätedaten an diesen Anbieter übermitteln.',
             'required' => ['Bestätigte Profile und Anbieter, Datenschutzhinweise, Rollen sowie zutreffende Zwecke und Rechtsgrundlagen.', 'Prüfung externer Verarbeitung und Übermittlungen vor Aktivierung von Profilen oder weiteren Technologien.'],
         ],
         'retention' => [

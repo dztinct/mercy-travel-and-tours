@@ -26,14 +26,15 @@ return [
         ],
     ],
     'email' => env('MERCY_CONTACT_EMAIL', 'mercytravelandtours1@gmail.com'),
+    // Official profiles supplied by the project owner on 2026-12-19, without sharing parameters.
     'social' => [
         'instagram' => [
             'handle' => 'mercytravelandtours1',
-            'url' => env('MERCY_INSTAGRAM_URL'),
+            'url' => env('MERCY_INSTAGRAM_URL', 'https://www.instagram.com/mercytravelandtours1'),
         ],
         'tiktok' => [
-            'handle' => '@mercytravelandtours1980',
-            'url' => env('MERCY_TIKTOK_URL'),
+            'handle' => 'mercytravelandtours1980',
+            'url' => env('MERCY_TIKTOK_URL', 'https://www.tiktok.com/@mercytravelandtours1980'),
         ],
     ],
     // Confirmed by the project owner on 2026-12-14; keep this line separate from call numbers.

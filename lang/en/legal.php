@@ -76,7 +76,7 @@ return [
         ],
         'social' => [
             'heading' => 'External social media links',
-            'description' => 'Official social profile URLs remain unconfirmed and hidden. No social media embed is installed. Any enabled link will open the external provider only when activated.',
+            'description' => 'Instagram and TikTok profiles are linked directly. No social media embed is installed. Activating a profile link opens the external provider and can disclose request/device data to that provider.',
             'required' => ['Confirmed profiles and providers, privacy information, roles and applicable purposes/lawful bases.', 'Assessment of external processing and transfers before enabling profiles or any additional technology.'],
         ],
         'retention' => [

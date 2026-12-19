@@ -164,7 +164,7 @@ Labels: Call Us; Email Us; Our Location; Follow Us; Chat on WhatsApp; Plan Your 
 Phone labels: Primary phone; Additional phone {number}. Social platform labels: Instagram; TikTok. Interpolate the configured company name into the introduction; actual phone/email/location/handle/link values must come from the central configuration.
 Location: Bremen, Germany.
 Use config/mercy-travel.php for actual contact values. Hide unverified WhatsApp/social links. No office hours or street address until confirmed.
-Contact-channel update, 2026-12-14: the owner confirmed the WhatsApp line. Use the configured WhatsApp number with an adjacent WhatsApp icon and WhatsApp destination; primary/secondary call actions use the other configured phone numbers. Social profile URLs remain unconfirmed.
+Contact-channel update, 2026-12-14: the owner confirmed the WhatsApp line. Use the configured WhatsApp number with an adjacent WhatsApp icon and WhatsApp destination; primary/secondary call actions use the other configured phone numbers. The owner supplied the official Instagram and TikTok profile links on 2026-12-19; display the configured linked handles with their brand icons in the footer and Contact page.
 Closing: Tell us about your plans. We look forward to hearing from you.
 
 ## enquiry

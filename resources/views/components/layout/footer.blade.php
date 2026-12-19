@@ -1,4 +1,4 @@
-@php($socials = \App\Support\ContactLinks::socials())
+@php($socials = \App\Support\ContactLinks::socialProfiles())
 <footer class="on-dark bg-brand-deep text-white" data-public-footer>
     <x-ui.container>
         <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.8fr_1fr_1.25fr] lg:gap-8 lg:py-18">
@@ -7,9 +7,22 @@
                 <p class="mt-5 max-w-64 text-sm leading-7 text-white/85">{{ __('footer.tagline') }}</p>
                 @if ($socials)
                     <p class="mt-6 text-sm font-semibold">{{ __('footer.social') }}</p>
-                    <ul class="mt-2 flex flex-wrap gap-2">
+                    <ul class="mt-2 space-y-2" data-footer-socials>
                         @foreach ($socials as $platform => $profile)
-                            <li><a href="{{ $profile['url'] }}" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-3 text-sm" rel="noopener noreferrer"><x-dynamic-component :component="'fab-'.$platform" class="size-4" aria-hidden="true" />{{ $profile['handle'] }}</a></li>
+                            <li class="min-w-0">
+                                @if ($profile['url'])
+                                    <a href="{{ $profile['url'] }}" class="footer-link max-w-full gap-3" rel="noopener noreferrer" aria-label="{{ __('contact.platforms.'.$platform) }}: {{ $profile['handle'] }}">
+                                        <x-dynamic-component :component="'fab-'.$platform" class="size-4 shrink-0 text-brand-gold-light" aria-hidden="true" />
+                                        <span class="min-w-0 break-all">{{ $profile['handle'] }}</span>
+                                    </a>
+                                @else
+                                    <span class="inline-flex min-h-11 max-w-full items-center gap-3 text-sm">
+                                        <x-dynamic-component :component="'fab-'.$platform" class="size-4 shrink-0 text-brand-gold-light" aria-hidden="true" />
+                                        <span class="sr-only">{{ __('contact.platforms.'.$platform) }}: </span>
+                                        <span class="min-w-0 break-all">{{ $profile['handle'] }}</span>
+                                    </span>
+                                @endif
+                            </li>
                         @endforeach
                     </ul>
                 @endif
@@ -40,7 +53,7 @@
                         @endif
                     @endforeach
                     <a class="footer-link flex items-start gap-3" href="mailto:{{ config('mercy-travel.email') }}"><x-heroicon-o-envelope class="mt-1 size-4 shrink-0 text-brand-gold-light" aria-hidden="true" /><span class="min-w-0 break-all">{{ config('mercy-travel.email') }}</span></a>
-                    <x-ui.whatsapp-link class="footer-link" />
+                    <x-ui.whatsapp-link class="footer-link gap-3" icon-class="size-4 text-brand-gold-light" />
                 </address>
             </div>
         </div>

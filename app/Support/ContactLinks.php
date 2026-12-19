@@ -60,4 +60,20 @@ class ContactLinks
 
         return $links;
     }
+
+    public static function socialProfiles(): array
+    {
+        $profiles = [];
+        $links = static::socials();
+
+        foreach (['instagram', 'tiktok'] as $platform) {
+            $handle = config('mercy-travel.social.'.$platform.'.handle');
+
+            if (is_string($handle) && trim($handle) !== '') {
+                $profiles[$platform] = ['handle' => $handle, 'url' => $links[$platform]['url'] ?? null];
+            }
+        }
+
+        return $profiles;
+    }
 }

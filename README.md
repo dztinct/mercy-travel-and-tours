@@ -119,7 +119,7 @@ The founder section stacks on mobile and has two editorial columns on desktop. T
 
 `/contact` and `/de/contact` use `pages/contact.blade.php` through the existing static public controller. All phone numbers, email, city, profile handles/URLs and effective WhatsApp number are read from `config/mercy-travel.php`; the intro also interpolates its company name. Shared contact cards display the primary and secondary phones, direct email and localized city, followed by optional verified channels and a locale-aware booking/enquiry CTA. There is no message form/table, map embed, invented office address or opening-hours claim.
 
-`ContactLinks::telephone()` produces international call targets without guessing a country. It is shared by the contact bar, mobile menu, footer and call actions. The owner confirmed the WhatsApp assignment on 2026-12-14: **+49 15566 947249** opens WhatsApp, with an adjacent native brand icon; **+49 1521 1587700** is primary for calls and **+49 1521 0734045** is secondary. The shared `ui.whatsapp-link` keeps display and destination consistent. Social profile environment URLs remain unset until confirmation. No message or call is sent automatically or by verification scripts. Browser/device app-launch and visual/keyboard review remain pending.
+`ContactLinks::telephone()` produces international call targets without guessing a country. It is shared by the contact bar, mobile menu, footer and call actions. The owner confirmed the WhatsApp assignment on 2026-12-14: **+49 15566 947249** opens WhatsApp, with an adjacent native brand icon; **+49 1521 1587700** is primary for calls and **+49 1521 0734045** is secondary. The shared `ui.whatsapp-link` keeps display and destination consistent. The owner supplied the official Instagram and TikTok profile URLs on 2026-12-19; their clean URLs are configured defaults for the footer, Contact page and Organization structured data. No message or call is sent automatically or by verification scripts. Browser/device app-launch and visual/keyboard review remain pending.
 
 ## Booking and enquiry
 
@@ -160,12 +160,12 @@ Use `config('mercy-travel.*')` for company/contact data; use `env()` only in con
 | `APP_URL` | Confirmed canonical origin: `https://mercytravelsandtours.com`; tests explicitly isolate their local origin |
 | `SEO_INDEXING_ENABLED` | Default false; enable only after legal/content/release approval on production HTTPS |
 | `MERCY_CONTACT_EMAIL` | Contact email; defaults to the client-supplied address |
-| `MERCY_INSTAGRAM_URL`, `MERCY_TIKTOK_URL` | Full HTTPS profile URLs, left empty until ownership is verified |
+| `MERCY_INSTAGRAM_URL`, `MERCY_TIKTOK_URL` | Optional overrides for the owner-confirmed HTTPS profiles; explicit empty values disable profile links |
 | `MERCY_WHATSAPP_NUMBER` | Confirmed E.164 WhatsApp line; defaults to `+4915566947249` |
 | `MERCY_WHATSAPP_VERIFIED` | Defaults to true only for the owner-confirmed number; a replacement requires explicit true; false disables the channel |
 | `MERCY_WHATSAPP_DISPLAY` | Defaults to `+49 15566 947249`; used only if it matches the effective number |
 
-The three source domains disagree: `mercytravelsandtour.com` (English flyers), `mercytravelandtour.com` (German flyer), and `mercytravelsandtours.com` (proposal). The owner confirmed **https://mercytravelsandtours.com** on 2026-12-14; other spellings are historical source discrepancies. DNS/SSL/host verification remains pending. The WhatsApp assignment is confirmed; official social URLs remain pending. Invalid/disabled contact settings produce hidden actions. Final call/email details and launch checks remain with the client.
+The three source domains disagree: `mercytravelsandtour.com` (English flyers), `mercytravelandtour.com` (German flyer), and `mercytravelsandtours.com` (proposal). The owner confirmed **https://mercytravelsandtours.com** on 2026-12-14; other spellings are historical source discrepancies. DNS/SSL/host verification remains pending. The WhatsApp assignment and official Instagram/TikTok profile URLs are confirmed by the owner. Invalid/disabled contact settings produce hidden actions. Final call/email details and launch checks remain with the client.
 
 ## Structure and administration
 

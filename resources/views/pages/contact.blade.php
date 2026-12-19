@@ -36,7 +36,7 @@
         </x-ui.container>
     </section>
 
-    @if ($socials = \App\Support\ContactLinks::socials())
+    @if ($socials = \App\Support\ContactLinks::socialProfiles())
         <section class="section-space" data-contact-section="social">
             <x-ui.container>
                 <x-ui.section-heading :heading="__('contact.labels.social')" />

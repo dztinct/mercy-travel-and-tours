@@ -33,7 +33,7 @@ Baseline: documentation prepared 2026-12-12. No repository inspection, implement
 - [x] Founder portrait supplied and enabled on the homepage and About page in both locales at the owner's request on 2026-12-14; supplied favicon set linked and asset register updated. See the post-Stage-15 follow-up below.
 - [x] WhatsApp line +49 15566 947249 confirmed by the owner on 2026-12-14; icon-labelled WhatsApp links enabled.
 - [ ] Final call/email details confirmed for launch; primary calls now use +49 1521 1587700, secondary +49 1521 0734045.
-- [ ] Official social profile URLs verified (hide until confirmed).
+- [x] Official Instagram/TikTok profile URLs supplied and authorized by the owner on 2026-12-19; clean profile links enabled in the footer, Contact page and Organization structured data.
 - [ ] English/German copy reviewed, including service claims and translations.
 - [ ] Excursion package approved for publication; safeguarding/accessibility arrangements confirmed before actual travel.
 - [x] Initial local stock assets/fonts acquired, reviewed and credited during Stages 5/9; Stage 13 sharing derivative credited. Optional missing assets remain explicitly omitted or use approved fallbacks.
@@ -303,7 +303,7 @@ No dependency manifests or lockfiles, existing frontend pages, business database
 #### Contact decisions and open inputs
 
 - Primary phone: +49 15566 947249; secondary numbers: +49 1521 1587700 and +49 1521 0734045. Email: mercytravelandtours1@gmail.com. These are source-supplied values, not a new ownership-verification claim.
-- Instagram handle: `mercytravelandtours1`; TikTok handle: `@mercytravelandtours1980`. Full profile URLs are null until verified and configured.
+- Instagram handle: `mercytravelandtours1`; TikTok handle: `mercytravelandtours1980`. Full profile URLs were null at this baseline checkpoint; see later confirmed-link follow-up.
 - WhatsApp: `config('mercy-travel.whatsapp.number')` is null by default and remains null even if a number is set while `MERCY_WHATSAPP_VERIFIED=false`. No supplied phone was assumed to support WhatsApp. Both verification and an actual number are needed before a future contact action can appear.
 - Domains remain unresolved: `mercytravelsandtour.com` (English flyers), `mercytravelandtour.com` (German flyer), `mercytravelsandtours.com` (proposal). Do not choose a canonical production URL until the client confirms ownership/hosting. No domain was inserted into configuration or `.env.example` as an assumption.
 - Standard Laravel directories are sufficient. Future Blade components, Livewire components, language groups and Filament package resources will be created when their stages introduce actual functionality; no empty framework, repositories, service layer or separate API added.
@@ -1681,3 +1681,45 @@ Completed the requested admin presentation changes after reviewing AGENTS.md, ex
 An initial Pint check flagged import ordering; it was corrected and the final check passed. Logs and local HTTP/CSS evidence are under `/tmp/mercy-admin-design`. No tests were weakened to remove the eight existing public-footer failures; the owner-requested commented footer remains unchanged.
 
 Manual verification: hard-refresh `/admin/login` at 320px, tablet and desktop widths in light/dark mode. Confirm a readable logo and photo overlay, photo-left/form-right layout on desktop and stacked content on mobile, keyboard focus/skip-link operation, native validation and sign-in. While signed in, check `/admin` and package pages for the larger logo without navbar overflow. Actual browser crop/spacing/contrast acceptance remains pending. No further stage or deployment was initiated.
+
+## Requested follow-up — Flyer social handles and footer WhatsApp styling — 2026-12-18
+
+Completed the requested public-site changes. Visually inspected all three private flyer references: the second English flyer and German flyer confirm Instagram **mercytravelandtours1** and TikTok **mercytravelandtours1980**, matching the existing central configuration. Both handles now display with native Font Awesome brand icons in the shared footer across public pages and in the Contact page's social section, in English and German. Footer social handles wrap within their column and expose translated platform names to assistive technology.
+
+Profile URLs are still unconfirmed. The new display helper exposes known handles independently of URLs; absent or invalid URLs render plain text with icons. Existing validated, configured URLs still render links, and the original verified-link helper used for structured data is unchanged. No profile URL was invented or enabled.
+
+The footer WhatsApp icon now uses the same 16px size, gold colour and 12px spacing as the other footer contact icons. The shared WhatsApp component accepts an icon-class option while retaining its existing default presentation elsewhere, confirmed number, accessible label and chat destination.
+
+Files created: none. Seven existing files modified:
+
+- `app/Support/ContactLinks.php`: added the handle-display helper using existing validated social links when available.
+- `resources/views/components/layout/footer.blade.php`: visible social handles/icons and matching WhatsApp styling; the existing commented legal/copyright block is preserved.
+- `resources/views/components/ui/whatsapp-link.blade.php`: optional icon classes for contextual styling.
+- `resources/views/pages/contact.blade.php`: show confirmed social handles independently of profile URL verification.
+- `tests/Feature/ContactPageTest.php`: adapted existing bilingual contact coverage for visible handles, icons, unlinked fallback, verified links in both placements, and invalid URL rejection.
+- `docs/PROJECT_SPECIFICATION.md`: records the owner's requested handle display while keeping unconfirmed links disabled.
+- `docs/IMPLEMENTATION_STATUS.md`: this entry.
+
+Actual checks:
+
+| Check | Result |
+|---|---|
+| Focused contact/WhatsApp/translation/SEO tests | **30 passed / 3846 assertions**, exit 0, 5896ms; guarded SQLite `:memory:` |
+| Full Laravel suite (`php artisan test --compact`) | **278 passed / 8 failed**, 286 tests / 11047 assertions, exit 1, 44753ms; failures are the previously documented disabled legal-footer link expectations: two DesignSystem, two FAQ and four Legal cases |
+| `vendor/bin/pint --test` | Passed |
+| `npm run build` | Passed; eight modules, 827ms; ignored production assets regenerated |
+| `git diff --check` | Passed |
+| Browser visual review | Unavailable: the Browser skill runtime failed during setup with `Importing module "node:process" is not allowed in node_repl`; no screenshot or viewport acceptance claimed |
+| Direct local HTTP smoke | Not completed: no server was listening on localhost:8000; the sandbox refused a temporary listener on 127.0.0.1:8765 with `Operation not permitted`. Application route tests above were executed successfully |
+
+Unresolved: the same eight existing legal-footer test failures; unconfirmed social profile URLs; browser visual acceptance and previously recorded launch dependencies. No dependency, photograph, private environment, real database record, enquiry behavior, admin feature or deployment was changed.
+
+Manual verification: hard-refresh the homepage and `/contact`, then their `/de` equivalents, at mobile and desktop widths. Confirm both exact flyer handles and their icons, natural text wrapping, localized platform labels, and the footer WhatsApp icon's gold colour/size/alignment beside the phone/email/location icons. Check that WhatsApp still targets `https://wa.me/4915566947249`. Handles should remain plain text until a verified URL is configured; with verified URLs, check keyboard focus and the intended profile destination. Stop after this follow-up; no further stage or deployment initiated.
+
+## Requested follow-up — TikTok handle display spelling — 2026-12-19
+
+Updated the displayed TikTok handle to `mercytravelandtours1980` without a leading `@`. The central configuration feeds the footer and both localized Contact pages, so all rendered handle occurrences use the requested spelling. Kept `@` in the TikTok profile URL, where it is part of the account path, and in the original client-supplied flyer, which remains unchanged.
+
+Files changed: `config/mercy-travel.php`, `docs/PROJECT_SPECIFICATION.md`, and this status document. No tests or build were run for this copy/configuration-only change. `git diff --check` passed, and a repository search confirmed the `@` occurs only within the valid TikTok profile URL and its .env example.
+
+Manual verification: refresh the footer and `/contact` in English and German and confirm the displayed TikTok handle has no `@`; follow the link and confirm it opens the existing TikTok profile. No other stage or deployment was started.

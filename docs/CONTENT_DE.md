@@ -163,7 +163,7 @@ Haben Sie Fragen zu unseren Reiseleistungen oder Urlaubsangeboten? Nehmen Sie di
 Anrufen; E-Mail schreiben; Unser Standort; Folgen Sie uns; WhatsApp-Chat; Reise planen.
 Telefonbezeichnungen: Haupttelefonnummer; Weitere Telefonnummer {number}. Plattformbezeichnungen: Instagram; TikTok. Den konfigurierten Unternehmensnamen im Einführungstext einsetzen; Telefonnummern, E-Mail-Adresse, Standort, Profilnamen und Links stammen aus der zentralen Konfiguration.
 Bremen, Deutschland.
-Kontaktkanäle, Stand 14.12.2026: Die WhatsApp-Nummer wurde vom Auftraggeber bestätigt. Zeigen Sie die konfigurierte Nummer mit einem WhatsApp-Symbol und einem WhatsApp-Link an. Anruflinks verwenden die anderen konfigurierten Telefonnummern. Die offiziellen Social-Media-Profile sind noch nicht bestätigt.
+Kontaktkanäle, Stand 14.12.2026: Die WhatsApp-Nummer wurde vom Auftraggeber bestätigt. Zeigen Sie die konfigurierte Nummer mit einem WhatsApp-Symbol und einem WhatsApp-Link an. Anruflinks verwenden die anderen konfigurierten Telefonnummern. Die offiziellen Profillinks für Instagram und TikTok wurden am 19.12.2026 vom Auftraggeber bereitgestellt. Zeigen Sie die konfigurierten Profilnamen mit Links und Markensymbolen im Footer und auf der Kontaktseite an.
 Erzählen Sie uns von Ihren Plänen. Wir freuen uns auf Ihre Nachricht.
 
 ## enquiry

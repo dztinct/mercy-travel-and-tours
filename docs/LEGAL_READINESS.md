@@ -19,7 +19,7 @@ For the privacy policy, supply and approve:
 - Actual access/error log fields, access controls, periods/criteria for retention and deletion, backups and operational responsibility.
 - Deployed cookies/device storage, purposes, lifetimes, scopes/flags, necessity/exemption or consent assessment, and the resulting implementation decision.
 - How incoming calls, emails and WhatsApp conversations are handled, including providers, recipients, retention/deletion and transfers. A local-only web form does not mean the business never retains received communications.
-- External WhatsApp/social provider identities, roles, current privacy information and transfer assessment. Social URLs remain unconfirmed and hidden; no social embed is installed.
+- External WhatsApp/social provider identities, roles, current privacy information and transfer assessment. The owner supplied the Instagram/TikTok profile URLs on 2026-12-19; plain links are enabled and no social embed is installed.
 - Applicable data subject rights/conditions, request procedure and confirmed supervisory authority/contact information. Do not select a regulator solely from the displayed city.
 - Final English/German copy, approval evidence, publication/review date and a deployment review after all real providers/settings are known.
 
@@ -45,7 +45,7 @@ Filament's administrator login supports an optional “remember me” choice. La
 - The admin guest markup reads `filament:theme:mode`. Installed Filament code supports that localStorage preference and sidebar preferences `filament:sidebar:open`, `filament:sidebar:desktop_open`, `filament:sidebar:collapsed_groups`. Sidebar storage is source-supported for the authenticated interface; no stored values or successful login were inspected. These are interface preferences, not enquiry fields, and they still belong in the device-storage assessment.
 - The public enquiry factory uses component memory only. Its controls have no successful submission names or Livewire bindings. It uses no localStorage/sessionStorage, analytics or background request carrying entries. Clipboard writes and external message handoff require visitor actions. The actual provider may receive prefilled content/request data upon opening a link, before the visitor sends the message.
 - Public fonts/photos/scripts/styles are locally hosted. The six inspected public pages reference six unique same-origin asset URLs. Guest admin markup references eleven same-origin asset URLs; installed Filament 5 defaults to its local font provider, and the configured avatar provider is local. No third-party font, analytics, marketing pixel, map/social embed or tracking script was added or found in the inspected active markup/source. An unused legacy welcome view is not routed and is not evidence of active requests.
-- WhatsApp/social links are ordinary external anchors, not embedded widgets. No external link was activated. Official Instagram/TikTok URLs remain unset. Review any future provider/CDN/host-added injection before activation.
+- WhatsApp/social links are ordinary external anchors, not embedded widgets. No external link was activated. Official Instagram/TikTok profile URLs were supplied by the owner on 2026-12-19 and are now configured. Review any future provider/CDN/host-added injection before activation.
 - Application logging uses the local stack/single channel in this environment. Host/server log fields, production processors and actual retention/deletion remain unconfirmed; no log contents were read.
 
 ## Cookie/banner decision and release gate

@@ -55,7 +55,15 @@ class ContactPageTest extends TestCase
         $this->assertSame(1, $xpath->query('//*[@data-contact-section="final-cta"]//a[@href="'.$prefix.'/booking-enquiry"]')->length);
         $this->assertGreaterThan(0, $xpath->query('//nav[@data-language-switcher]//a[@href="'.($locale === 'en' ? '/de' : '').'/contact"]')->length);
         $this->assertSame(1, $xpath->query('//link[@rel="canonical" and @href="http://localhost:8000'.$path.'"]')->length);
-        $this->assertSame(0, $xpath->query('//*[@data-contact-section="social"]|//*[@data-contact-whatsapp]')->length);
+        $this->assertSame(0, $xpath->query('//*[@data-contact-whatsapp]')->length);
+        foreach (['//*[@data-contact-section="social"]', '//*[@data-footer-socials]'] as $scope) {
+            $this->assertSame(2, $xpath->query($scope.'//svg[@aria-hidden="true"]')->length);
+            $this->assertSame(0, $xpath->query($scope.'//a')->length);
+            foreach (['instagram', 'tiktok'] as $platform) {
+                $this->assertStringContainsString(config('mercy-travel.social.'.$platform.'.handle'), $xpath->evaluate('string('.$scope.')'));
+                $this->assertStringContainsString(__('contact.platforms.'.$platform, [], $locale), $xpath->evaluate('string('.$scope.')'));
+            }
+        }
     }
 
     #[DataProvider('locales')]
@@ -93,6 +101,7 @@ class ContactPageTest extends TestCase
         $xpath = $this->xpath($response->getContent());
         foreach (['https://www.instagram.com/verified-fixture', 'https://www.tiktok.com/@verified-fixture'] as $url) {
             $this->assertSame(1, $xpath->query('//*[@data-contact-section="social"]//a[@href="'.$url.'"]')->length);
+            $this->assertSame(1, $xpath->query('//*[@data-footer-socials]//a[@href="'.$url.'"]')->length);
         }
         $this->assertSame(1, $xpath->query('//*[@data-contact-whatsapp]//a[@href="https://wa.me/491234567890"]')->length);
         $this->assertSame(3, $xpath->query('//*[@data-contact-section="social"]//svg|//*[@data-contact-whatsapp]//svg')->length);
@@ -128,7 +137,8 @@ class ContactPageTest extends TestCase
         }
         foreach (['javascript:alert(1)', 'http://instagram.com/profile', 'https://instagram.com.evil.example/profile', 'https://user:pass@instagram.com/profile'] as $url) {
             config(['mercy-travel.social.instagram.url' => $url]);
-            $this->get('/de/contact')->assertOk()->assertDontSee('data-contact-section="social"', false)->assertDontSee('href="'.$url.'"', false);
+            $response = $this->get('/de/contact')->assertOk()->assertSee(config('mercy-travel.social.instagram.handle'))->assertDontSee('href="'.$url.'"', false);
+            $this->assertSame(0, $this->xpath($response->getContent())->query('//*[@data-contact-section="social"]//a|//*[@data-footer-socials]//a')->length);
         }
     }
 
