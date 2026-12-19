@@ -9,7 +9,7 @@
         @if ($image)
             <figure class="relative min-h-64 overflow-hidden">
                 <div class="absolute inset-0"><x-ui.picture :image="$image" sizes="(min-width: 64rem) 42vw, 100vw" /></div>
-                <figcaption class="absolute right-0 bottom-0 left-0 bg-brand-deep/90 p-4 text-xs leading-6 text-white">{{ __('common.illustrative_image') }}</figcaption>
+                {{-- <figcaption class="absolute right-0 bottom-0 left-0 bg-brand-deep/90 p-4 text-xs leading-6 text-white">{{ __('common.illustrative_image') }}</figcaption> --}}
             </figure>
         @endif
     </div>
